@@ -137,7 +137,8 @@ jobs:
           cp deploy/Caddyfile deploy/server/
           cat > deploy/server/compose.ci.yaml <<'YAML'
           services:
-            caddy: { environment: { DOMAIN: ":80" } }
+            # Plain HTTP only; GitHub's runner may already use 443.
+            caddy: { environment: { DOMAIN: ":80" }, ports: !override ["80:80"] }
             migrate: { environment: { NEXT_PUBLIC_APP_URL: http://localhost } }
             web: { environment: { NEXT_PUBLIC_APP_URL: http://localhost } }
             realtime: { environment: { NEXT_PUBLIC_APP_URL: http://localhost } }
