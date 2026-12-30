@@ -100,7 +100,7 @@ async function Doc({ params, searchParams }: Props) {
                 <li key={c.id}>
                   <Link
                     href={`/${slug}/docs/${c.id}` as Route}
-                    className="block rounded-lg border p-3 text-sm font-medium hover:bg-accent"
+                    className="block rounded-lg border p-3 text-sm font-medium hover:bg-surface-raised"
                   >
                     {c.title}
                   </Link>

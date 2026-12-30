@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -57,9 +57,7 @@ export function SignUpForm({ providers }: { providers: ("github" | "google")[] }
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
           {form.formState.errors.root ? (
-            <Alert variant="destructive">
-              <AlertDescription>{form.formState.errors.root.message}</AlertDescription>
-            </Alert>
+            <Alert tone="danger">{form.formState.errors.root.message}</Alert>
           ) : null}
           <FormField
             control={form.control}

@@ -5,7 +5,7 @@ import { DownloadIcon, FileIcon, PaperclipIcon, Trash2Icon } from "lucide-react"
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useRef, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -156,7 +156,7 @@ export function IssueAttachments({
                   href={url}
                   target="_blank"
                   rel="noopener"
-                  className="flex h-28 items-center justify-center bg-muted"
+                  className="flex h-28 items-center justify-center bg-surface-raised"
                 >
                   {PREVIEWABLE.has(a.contentType) ? (
                     // eslint-disable-next-line @next/next/no-img-element -- authenticated, streamed by our API

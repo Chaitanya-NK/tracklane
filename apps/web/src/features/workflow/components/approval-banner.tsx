@@ -1,12 +1,11 @@
 "use client";
 
 import { ROLE_LABELS, type StatusCategory, type WorkspaceRole } from "@tracklane/core";
-import { ShieldCheckIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { TimeAgo } from "@/components/shared/time-ago";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -63,13 +62,12 @@ export function ApprovalBanner({
   }
 
   return (
-    <Alert className="border-amber-500/40 bg-amber-500/5">
-      <ShieldCheckIcon className="text-amber-600" />
-      <AlertTitle className="flex flex-wrap items-center gap-1.5">
+    <Alert tone="warning">
+      <span className="flex flex-wrap items-center gap-1.5 font-semibold text-foreground">
         Waiting for approval to move from <StatusBadge status={request.from} /> to{" "}
         <StatusBadge status={request.to} />
-      </AlertTitle>
-      <AlertDescription>
+      </span>
+      <div className="text-foreground">
         <p>
           {request.requestedBy?.name ?? "A former member"} asked{" "}
           <TimeAgo date={request.createdAt} />. {ROLE_LABELS[request.approverRole]}s and above can
@@ -101,7 +99,7 @@ export function ApprovalBanner({
             ) : null}
           </div>
         ) : null}
-      </AlertDescription>
+      </div>
 
       <Dialog open={rejecting} onOpenChange={setRejecting}>
         <DialogContent className="sm:max-w-md">

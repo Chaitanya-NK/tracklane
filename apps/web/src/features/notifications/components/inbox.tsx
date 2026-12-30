@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { TimeAgo } from "@/components/shared/time-ago";
 import { UserAvatar } from "@/components/shared/user-avatar";
@@ -220,8 +220,6 @@ export function Inbox({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <ToggleGroup
               type="single"
-              variant="outline"
-              size="sm"
               value={view}
               onValueChange={(v) => v && router.replace(href({ view: v, n: null }))}
               aria-label="Show"
@@ -265,7 +263,7 @@ export function Inbox({
                       className={cn(
                         "group flex items-start gap-3 p-3",
                         !item.read && "bg-primary/[0.03]",
-                        item.id === selectedId && "bg-muted",
+                        item.id === selectedId && "bg-surface-raised",
                       )}
                     >
                       <span className="mt-2 flex w-2 justify-center" aria-hidden="true">

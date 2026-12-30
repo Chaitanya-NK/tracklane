@@ -36,7 +36,7 @@ export function ForgotPasswordForm() {
   if (sentTo) {
     return (
       <div className="space-y-4 text-center" role="status">
-        <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-muted">
+        <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-surface-raised">
           <MailCheckIcon className="size-5" aria-hidden="true" />
         </span>
         <p className="text-sm">

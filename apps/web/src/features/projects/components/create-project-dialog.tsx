@@ -14,7 +14,7 @@ import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -99,9 +99,7 @@ export function CreateProjectDialog({ slug }: { slug: string }) {
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
             {result.serverError && result.serverError.field !== "key" ? (
-              <Alert variant="destructive">
-                <AlertDescription>{result.serverError.message}</AlertDescription>
-              </Alert>
+              <Alert tone="danger">{result.serverError.message}</Alert>
             ) : null}
             <FormField
               control={form.control}

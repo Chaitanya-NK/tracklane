@@ -4,7 +4,7 @@ import { useAction } from "next-safe-action/hooks";
 import type { Route } from "next";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,

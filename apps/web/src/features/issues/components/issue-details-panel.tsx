@@ -12,7 +12,7 @@ import {
 import { format } from "date-fns";
 import { ShieldCheckIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { type ReactNode, useState } from "react";
 import { DatePicker, parseDateValue } from "@/components/shared/date-picker";
 import { TimeAgo } from "@/components/shared/time-ago";

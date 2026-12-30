@@ -51,7 +51,10 @@ export function MermaidDiagram({ code }: { code: string }) {
   }
   if (!svg)
     return (
-      <div className="my-2 h-32 animate-pulse rounded-md bg-muted" aria-label="Loading diagram" />
+      <div
+        className="my-2 h-32 animate-pulse rounded-md bg-surface-raised"
+        aria-label="Loading diagram"
+      />
     );
   return (
     <figure

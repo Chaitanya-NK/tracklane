@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
   ],
 };
 
@@ -23,6 +23,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={APP_LANGUAGE}
       className={`${GeistSans.variable} ${GeistMono.variable}`}
+      data-accent="blue"
+      data-kn-density="compact"
       suppressHydrationWarning
     >
       <body className="font-sans">

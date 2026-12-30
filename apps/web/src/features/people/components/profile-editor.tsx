@@ -4,7 +4,7 @@ import { CameraIcon, CheckIcon, ChevronsUpDownIcon, PencilIcon, Trash2Icon } fro
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
 import {

@@ -13,10 +13,10 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { UserAvatar } from "@/components/shared/user-avatar";
-import { Badge } from "@/components/ui/badge";
+import { Badge, badgeVariants } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -69,7 +69,7 @@ export function RetroBoard({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/30 p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-surface-raised/30 p-3">
         <ol className="flex flex-wrap items-center gap-1 text-sm" aria-label="Phases">
           {RETRO_PHASES.map((p, i) => (
             <li key={p} className="flex items-center gap-1">
@@ -119,7 +119,7 @@ export function RetroBoard({
                   </DropdownMenuItem>
                 ) : null}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
+                <DropdownMenuItem destructive onSelect={() => setDeleting(true)}>
                   Delete retro
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -142,7 +142,7 @@ export function RetroBoard({
               key={column.id}
               aria-label={column.title}
               className={cn(
-                "flex flex-col gap-2 rounded-lg border bg-muted/20 p-3",
+                "flex flex-col gap-2 rounded-lg border bg-surface-raised/20 p-3",
                 column.actions && "border-primary/30 bg-primary/5",
               )}
             >
@@ -363,12 +363,13 @@ function RetroCard({
             </Badge>
           ) : null}
           {card.issueKey ? (
-            <Badge variant="outline" asChild>
-              <Link href={`/${slug}/issues/${card.issueKey}` as Route}>
-                <TicketIcon aria-hidden="true" />
-                {card.issueKey}
-              </Link>
-            </Badge>
+            <Link
+              href={`/${slug}/issues/${card.issueKey}` as Route}
+              className={badgeVariants({ variant: "outline" })}
+            >
+              <TicketIcon aria-hidden="true" />
+              {card.issueKey}
+            </Link>
           ) : null}
           {actions && phase === "discuss" && !card.issueKey && canEdit ? (
             <Button
@@ -396,7 +397,7 @@ function RetroCard({
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onSelect={() => setEditing(true)}>Edit</DropdownMenuItem>
                 <DropdownMenuItem
-                  variant="destructive"
+                  destructive
                   onSelect={async () => {
                     const res = await remove.executeAsync({ slug, cardId: card.id });
                     if (res?.serverError) toast.error(res.serverError.message);

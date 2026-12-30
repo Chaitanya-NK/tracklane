@@ -4,11 +4,11 @@ import { BookOpenIcon, KeyRoundIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { TimeAgo } from "@/components/shared/time-ago";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -201,13 +201,10 @@ function CreateTokenDialog({
         {token ? (
           <div className="space-y-4">
             <CopySecret value={token} label="API token" />
-            <Alert>
-              <AlertTitle>Try it</AlertTitle>
-              <AlertDescription>
-                <code className="block overflow-x-auto font-mono text-xs whitespace-pre">
-                  {`curl -H "Authorization: Bearer ${token.slice(0, 10)}…" \\\n  ${typeof window === "undefined" ? "" : window.location.origin}/api/v1/me`}
-                </code>
-              </AlertDescription>
+            <Alert title="Try it">
+              <code className="block overflow-x-auto font-mono text-xs whitespace-pre">
+                {`curl -H "Authorization: Bearer ${token.slice(0, 10)}…" \\\n  ${typeof window === "undefined" ? "" : window.location.origin}/api/v1/me`}
+              </code>
             </Alert>
             <DialogFooter>
               <Button onClick={onClose}>Done</Button>

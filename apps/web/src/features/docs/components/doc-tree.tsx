@@ -33,8 +33,8 @@ export function DocTree({
             href={`/${slug}/docs/${d.id}` as Route}
             aria-current={d.id === currentId ? "page" : undefined}
             className={cn(
-              "flex items-center gap-2 rounded-md px-2 py-1 text-sm hover:bg-accent",
-              d.id === currentId && "bg-accent font-medium",
+              "flex items-center gap-2 rounded-md px-2 py-1 text-sm hover:bg-surface-raised",
+              d.id === currentId && "bg-surface-raised font-medium",
             )}
           >
             <FileTextIcon className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />

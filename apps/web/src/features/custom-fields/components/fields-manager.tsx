@@ -20,7 +20,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -226,10 +226,7 @@ export function FieldsManager({
                               Move down
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem
-                              variant="destructive"
-                              onSelect={() => setDeleting(field)}
-                            >
+                            <DropdownMenuItem destructive onSelect={() => setDeleting(field)}>
                               Delete
                             </DropdownMenuItem>
                           </>

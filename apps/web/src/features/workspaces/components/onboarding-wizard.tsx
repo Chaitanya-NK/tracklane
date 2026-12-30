@@ -6,7 +6,7 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -122,7 +122,6 @@ export function OnboardingWizard({
             <FieldLegend>How big is your team?</FieldLegend>
             <ToggleGroup
               type="single"
-              variant="outline"
               value={teamSize}
               onValueChange={setTeamSize}
               className="flex-wrap"
@@ -139,7 +138,6 @@ export function OnboardingWizard({
             <FieldDescription>Pick all that apply.</FieldDescription>
             <ToggleGroup
               type="multiple"
-              variant="outline"
               value={useCases}
               onValueChange={setUseCases}
               className="grid grid-cols-2"
@@ -152,9 +150,7 @@ export function OnboardingWizard({
             </ToggleGroup>
           </FieldSet>
           {profile.result.serverError ? (
-            <Alert variant="destructive">
-              <AlertDescription>{errorText(profile.result.serverError)}</AlertDescription>
-            </Alert>
+            <Alert tone="danger">{errorText(profile.result.serverError)}</Alert>
           ) : null}
           <div className="flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={() => setStep(1)}>
@@ -198,9 +194,7 @@ export function OnboardingWizard({
             )}
           </Field>
           {invite.result.serverError ? (
-            <Alert variant="destructive">
-              <AlertDescription>{errorText(invite.result.serverError)}</AlertDescription>
-            </Alert>
+            <Alert tone="danger">{errorText(invite.result.serverError)}</Alert>
           ) : null}
           <div className="flex justify-between gap-2">
             <Button type="button" variant="ghost" onClick={() => setStep(0)}>
@@ -288,9 +282,7 @@ export function OnboardingWizard({
             </FieldSet>
           </FieldGroup>
           {project.result.serverError ? (
-            <Alert variant="destructive">
-              <AlertDescription>{errorText(project.result.serverError)}</AlertDescription>
-            </Alert>
+            <Alert tone="danger">{errorText(project.result.serverError)}</Alert>
           ) : null}
           <div className="flex justify-between gap-2">
             <Button type="button" variant="ghost" onClick={() => setStep(1)}>

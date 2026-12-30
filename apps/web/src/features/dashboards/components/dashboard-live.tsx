@@ -21,7 +21,7 @@ import { GripVerticalIcon, RefreshCwIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { type ReactNode, useEffect, useState, useTransition } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -115,7 +115,7 @@ function SortableItem({ id, full, children }: { id: string; full: boolean; child
         {...attributes}
         {...listeners}
         aria-label="Drag to reorder"
-        className="absolute top-3 left-1 z-10 cursor-grab rounded p-1 text-muted-foreground hover:bg-muted"
+        className="absolute top-3 left-1 z-10 cursor-grab rounded p-1 text-muted-foreground hover:bg-surface-raised"
       >
         <GripVerticalIcon className="size-4" aria-hidden="true" />
       </button>

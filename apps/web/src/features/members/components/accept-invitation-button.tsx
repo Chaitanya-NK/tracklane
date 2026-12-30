@@ -1,7 +1,7 @@
 "use client";
 
 import { useAction } from "next-safe-action/hooks";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { acceptInvitationAction } from "../server/actions";
 import { Spinner } from "@/components/ui/spinner";
@@ -16,11 +16,7 @@ export function AcceptInvitationButton({
   const { execute, isPending, result } = useAction(acceptInvitationAction);
   return (
     <div className="space-y-3">
-      {result.serverError ? (
-        <Alert variant="destructive">
-          <AlertDescription>{result.serverError.message}</AlertDescription>
-        </Alert>
-      ) : null}
+      {result.serverError ? <Alert tone="danger">{result.serverError.message}</Alert> : null}
       <Button className="w-full" disabled={isPending} onClick={() => execute({ token })}>
         {isPending ? <Spinner /> : null}
         Join {workspaceName}

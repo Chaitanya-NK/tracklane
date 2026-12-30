@@ -10,8 +10,8 @@ import {
 import { BellRingIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect, useOptimistic, useState, useSyncExternalStore, useTransition } from "react";
-import { toast } from "sonner";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { toast } from "@/components/ui/sonner";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
@@ -208,13 +208,9 @@ function PushSetup({
         </p>
       </div>
       {!vapidPublicKey ? (
-        <Alert>
-          <BellRingIcon />
-          <AlertTitle>Push isn&apos;t set up on this server</AlertTitle>
-          <AlertDescription>
-            Run <code>bash .devcontainer/setup.sh</code> to generate the VAPID keys, then restart{" "}
-            <code>pnpm dev</code>.
-          </AlertDescription>
+        <Alert title="Push isn’t set up on this server">
+          Run <code>bash .devcontainer/setup.sh</code> to generate the VAPID keys, then restart{" "}
+          <code>pnpm dev</code>.
         </Alert>
       ) : !supported ? (
         <p className="text-sm text-muted-foreground">

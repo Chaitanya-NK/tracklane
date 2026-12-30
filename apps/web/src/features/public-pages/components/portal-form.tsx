@@ -1,11 +1,11 @@
 "use client";
 
-import { BugIcon, CheckCircle2Icon, LightbulbIcon } from "lucide-react";
+import { BugIcon, LightbulbIcon } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -31,10 +31,8 @@ export function PortalForm({ slug, projectKey }: { slug: string; projectKey: str
   if (submit.result.data) {
     const { key, token } = submit.result.data;
     return (
-      <Alert>
-        <CheckCircle2Icon />
-        <AlertTitle>Thanks, we&apos;ve got it ({key})</AlertTitle>
-        <AlertDescription className="space-y-2">
+      <Alert tone="success" title={`Thanks, we’ve got it (${key})`}>
+        <div className="space-y-2">
           <p>Bookmark this private link to see how it&apos;s going:</p>
           <Link
             href={`/portal/${slug}/${projectKey}/r/${token}` as Route}
@@ -42,7 +40,7 @@ export function PortalForm({ slug, projectKey }: { slug: string; projectKey: str
           >
             Track your request
           </Link>
-        </AlertDescription>
+        </div>
       </Alert>
     );
   }
@@ -69,7 +67,6 @@ export function PortalForm({ slug, projectKey }: { slug: string; projectKey: str
           <FieldLegend variant="label">What is it?</FieldLegend>
           <ToggleGroup
             type="single"
-            variant="outline"
             value={kind}
             onValueChange={(v) => v && setKind(v as "bug" | "story")}
             className="w-full"

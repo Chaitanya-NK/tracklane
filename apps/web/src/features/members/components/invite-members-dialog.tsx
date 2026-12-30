@@ -4,8 +4,8 @@ import { ROLE_DESCRIPTIONS, ROLE_LABELS, type WorkspaceRole } from "@tracklane/c
 import { CheckIcon, CopyIcon, UserPlusIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { toast } from "@/components/ui/sonner";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -128,11 +128,7 @@ export function InviteMembersDialog({ slug, roles }: { slug: string; roles: Work
           </div>
         ) : (
           <form onSubmit={submit} className="space-y-4" noValidate>
-            {result.serverError ? (
-              <Alert variant="destructive">
-                <AlertDescription>{result.serverError.message}</AlertDescription>
-              </Alert>
-            ) : null}
+            {result.serverError ? <Alert tone="danger">{result.serverError.message}</Alert> : null}
             <Field data-invalid={Boolean(inputError) || undefined}>
               <FieldLabel htmlFor="invite-emails">Email addresses</FieldLabel>
               <Textarea

@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -168,7 +168,7 @@ export function ResolutionsManager({
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
-                            variant="destructive"
+                            destructive
                             disabled={resolutions.length === 1}
                             onSelect={() => setDeleting(r)}
                           >

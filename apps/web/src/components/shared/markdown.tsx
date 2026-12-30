@@ -34,7 +34,9 @@ const components: Components = {
     </blockquote>
   ),
   code: ({ children, className }) => (
-    <code className={cn("rounded bg-muted px-1 py-0.5 font-mono text-[0.85em]", className)}>
+    <code
+      className={cn("rounded bg-surface-raised px-1 py-0.5 font-mono text-[0.85em]", className)}
+    >
       {children}
     </code>
   ),
@@ -46,7 +48,7 @@ const components: Components = {
       return <MermaidDiagram code={text.trimEnd()} />;
     }
     return (
-      <pre className="my-2 overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs [&>code]:bg-transparent [&>code]:p-0">
+      <pre className="my-2 overflow-x-auto rounded-md bg-surface-raised p-3 font-mono text-xs [&>code]:bg-transparent [&>code]:p-0">
         {children}
       </pre>
     );

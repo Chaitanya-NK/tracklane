@@ -152,7 +152,7 @@ export function NewPokerButton({
                   <ul className="max-h-64 divide-y overflow-y-auto rounded-md border">
                     {project.issues.map((issue) => (
                       <li key={issue.id}>
-                        <label className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm hover:bg-accent">
+                        <label className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm hover:bg-surface-raised">
                           <Checkbox
                             checked={picked.includes(issue.id)}
                             onCheckedChange={(on) =>

@@ -12,7 +12,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Markdown } from "@/components/shared/markdown";
 import { UserAvatar } from "@/components/shared/user-avatar";
@@ -193,7 +193,7 @@ export function PokerRoom({
                 ) : null}
               </ul>
               {summary ? (
-                <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-muted/30 p-3 text-sm">
+                <div className="flex flex-wrap items-center gap-3 rounded-lg border bg-surface-raised/30 p-3 text-sm">
                   {summary.consensus ? <Badge>Consensus</Badge> : null}
                   {summary.average !== null ? (
                     <span className="text-muted-foreground">
@@ -305,8 +305,8 @@ export function PokerRoom({
                   }
                   aria-current={issue.id === current?.id ? "true" : undefined}
                   className={cn(
-                    "flex w-full items-center gap-2 px-3 py-2 text-left text-sm enabled:hover:bg-accent",
-                    issue.id === current?.id && "bg-accent font-medium",
+                    "flex w-full items-center gap-2 px-3 py-2 text-left text-sm enabled:hover:bg-surface-raised",
+                    issue.id === current?.id && "bg-surface-raised font-medium",
                   )}
                 >
                   {issue.estimate !== null ? (

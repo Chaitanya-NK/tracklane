@@ -31,7 +31,7 @@ export function GoalProgress({ progress }: { progress: { done: number; total: nu
   return (
     <div className="flex items-center gap-2">
       <div
-        className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted"
+        className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-raised"
         role="progressbar"
         aria-valuenow={pct}
         aria-valuemin={0}

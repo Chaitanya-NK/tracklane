@@ -2,8 +2,8 @@
 
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { toast } from "@/components/ui/sonner";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -64,9 +64,7 @@ export function CompleteSprintDialog({
           </DialogDescription>
         </DialogHeader>
         {complete.result.serverError ? (
-          <Alert variant="destructive">
-            <AlertDescription>{complete.result.serverError.message}</AlertDescription>
-          </Alert>
+          <Alert tone="danger">{complete.result.serverError.message}</Alert>
         ) : null}
         {openCount > 0 ? (
           <Field>

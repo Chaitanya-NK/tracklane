@@ -1,20 +1,35 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+// Kinetic UI, re-exported so the app imports from one place. See docs/ARCHITECTURE.md (UI).
+import { Input as KineticInput } from "@kineticui/ui";
+import { type ComponentProps, type ComponentRef, forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+type InputProps = ComponentProps<typeof KineticInput>;
+
+/*
+ * Kinetic's Input is a bordered box (a div) around a bare <input>, and its className reaches the
+ * inner input. Tracklane passes layout classes (width, padding for an icon, hidden) meant for the
+ * box, so className goes to the wrapper. File pickers stay a native input styled to match.
+ */
+export const Input = forwardRef<ComponentRef<typeof KineticInput>, InputProps>(function Input(
+  { className, wrapperClassName, type, ...props },
+  ref,
+) {
+  if (type === "file") {
+    return (
+      <input
+        ref={ref}
+        type="file"
+        className={cn(
+          "flex h-[var(--kn-control-h,2.75rem)] w-full min-w-0 items-center rounded-xl border border-border bg-background px-1.5 text-sm text-muted outline-none",
+          "file:me-3 file:h-[calc(var(--kn-control-h,2.75rem)-0.75rem)] file:rounded-lg file:border-0 file:bg-surface-raised file:px-3 file:text-sm file:font-medium file:text-foreground",
+          "focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] disabled:cursor-not-allowed disabled:opacity-60",
+          className,
+        )}
+        {...props}
+      />
+    );
+  }
   return (
-    <input
-      type={type}
-      data-slot="input"
-      className={cn(
-        "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30",
-        "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        "aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-export { Input }
+    <KineticInput ref={ref} type={type} wrapperClassName={cn(className, wrapperClassName)} {...props} />
+  );
+});

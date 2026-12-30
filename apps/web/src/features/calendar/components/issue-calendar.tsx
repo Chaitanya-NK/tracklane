@@ -16,7 +16,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useMemo, useOptimistic, useState, useTransition } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -136,7 +136,7 @@ function DayCell({
       className={cn(
         "flex min-h-28 flex-col gap-1 border-r border-b p-1.5 [&:nth-child(7n)]:border-r-0",
         tall && "min-h-96",
-        !inMonth && "bg-muted/40",
+        !inMonth && "bg-surface-raised/40",
         isOver && "bg-primary/10",
       )}
     >
@@ -147,7 +147,7 @@ function DayCell({
             "-mx-1.5 -mt-1.5 mb-0.5 h-4 truncate px-1.5 text-[10px] leading-4 font-medium",
             sprint.state === "active"
               ? "bg-primary/15 text-primary"
-              : "bg-muted text-muted-foreground",
+              : "bg-surface-raised text-muted-foreground",
             day === sprint.start && "ml-0 rounded-l",
             day === sprint.end && "mr-0 rounded-r",
           )}
@@ -361,7 +361,7 @@ export function IssueCalendar({
             </div>
           </div>
           <div className="overflow-hidden rounded-lg border">
-            <div className="grid grid-cols-7 border-b bg-muted/50">
+            <div className="grid grid-cols-7 border-b bg-surface-raised/50">
               {WEEKDAYS.map((d) => (
                 <div key={d} className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
                   {d}

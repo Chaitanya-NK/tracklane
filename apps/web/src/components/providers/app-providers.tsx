@@ -9,10 +9,10 @@ import { ThemeProvider } from "./theme-provider";
 /** Client-side providers shared by every page. Add query/realtime providers here later. */
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <TooltipProvider delayDuration={300}>
         {children}
-        <Toaster richColors closeButton />
+        <Toaster />
         <ServiceWorker />
       </TooltipProvider>
     </ThemeProvider>

@@ -23,10 +23,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </main>
         </div>
       </div>
-      <aside className="relative hidden flex-col justify-end overflow-hidden bg-muted p-10 lg:flex">
+      <aside className="relative hidden flex-col justify-end overflow-hidden bg-surface-raised p-10 lg:flex">
         <div
           aria-hidden="true"
-          className="absolute inset-0 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:22px_22px] opacity-70"
+          className="absolute inset-0 [background-image:radial-gradient(var(--kn-border)_1px,transparent_1px)] [background-size:22px_22px] opacity-70"
         />
         <div className="relative space-y-6">
           <p className="text-2xl font-semibold tracking-tight text-balance">

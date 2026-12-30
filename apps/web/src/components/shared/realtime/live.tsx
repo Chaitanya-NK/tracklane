@@ -74,7 +74,7 @@ export function Viewers({ room }: { room: string }) {
             <UserAvatar key={v.id} user={v} className="size-6 ring-2 ring-background" />
           ))}
           {others.length > 4 ? (
-            <span className="flex size-6 items-center justify-center rounded-full bg-muted text-[10px] ring-2 ring-background">
+            <span className="flex size-6 items-center justify-center rounded-full bg-surface-raised text-[10px] ring-2 ring-background">
               +{others.length - 4}
             </span>
           ) : null}

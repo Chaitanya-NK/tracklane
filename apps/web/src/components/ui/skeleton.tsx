@@ -1,13 +1,2 @@
-import { cn } from "@/lib/utils"
-
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="skeleton"
-      className={cn("animate-pulse rounded-md bg-accent", className)}
-      {...props}
-    />
-  )
-}
-
-export { Skeleton }
+// Kinetic UI, re-exported so the app imports from one place. See docs/ARCHITECTURE.md (UI).
+export { Skeleton } from "@kineticui/ui";

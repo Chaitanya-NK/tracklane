@@ -1,13 +1,6 @@
+import { EmptyState as KineticEmptyState } from "@kineticui/ui";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
 import { cn } from "@/lib/utils";
 
 interface EmptyStateProps {
@@ -18,18 +11,15 @@ interface EmptyStateProps {
   className?: string;
 }
 
-/** App-wide empty state, built on shadcn's Empty. */
+/** App-wide empty state, built on Kinetic UI's EmptyState. */
 export function EmptyState({ icon: Icon, title, description, action, className }: EmptyStateProps) {
   return (
-    <Empty className={cn("border border-dashed", className)}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Icon aria-hidden="true" />
-        </EmptyMedia>
-        <EmptyTitle>{title}</EmptyTitle>
-        {description ? <EmptyDescription>{description}</EmptyDescription> : null}
-      </EmptyHeader>
-      {action ? <EmptyContent>{action}</EmptyContent> : null}
-    </Empty>
+    <KineticEmptyState
+      className={cn("rounded-xl border border-dashed", className)}
+      icon={<Icon aria-hidden="true" />}
+      title={title}
+      description={description}
+      actions={action}
+    />
   );
 }

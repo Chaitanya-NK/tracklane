@@ -51,7 +51,7 @@ function ClockCell({ clock, bar }: { clock: SlaClock | null; bar?: boolean }) {
   return (
     <span className="flex items-center gap-3" title={clock.policyName}>
       {bar ? (
-        <span className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-muted">
+        <span className="h-2 min-w-24 flex-1 overflow-hidden rounded-full bg-surface-raised">
           <span className={cn("block h-full", tone.bar)} style={{ width: `${pct}%` }} />
         </span>
       ) : null}

@@ -4,7 +4,7 @@ import { LABEL_COLORS, type LabelColor } from "@tracklane/core";
 import { MoreHorizontalIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,7 +45,6 @@ function ColorPicker({
   return (
     <ToggleGroup
       type="single"
-      size="sm"
       value={value}
       onValueChange={(v) => v && onChange(v as LabelColor)}
       aria-label="Label colour"
@@ -178,7 +177,7 @@ export function LabelsManager({
                       <PencilIcon aria-hidden="true" /> Edit
                     </DropdownMenuItem>
                     {canDelete ? (
-                      <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(label)}>
+                      <DropdownMenuItem destructive onSelect={() => setDeleting(label)}>
                         <Trash2Icon aria-hidden="true" /> Delete
                       </DropdownMenuItem>
                     ) : null}

@@ -125,7 +125,7 @@ export function TqlEditor({
           {lineNumbers ? (
             <div
               aria-hidden="true"
-              className="shrink-0 border-r bg-muted/40 py-2 pr-2 pl-3 text-right font-mono text-xs leading-6 text-muted-foreground select-none"
+              className="shrink-0 border-r bg-surface-raised/40 py-2 pr-2 pl-3 text-right font-mono text-xs leading-6 text-muted-foreground select-none"
             >
               {Array.from({ length: lineCount }, (_, i) => (
                 <div key={i} className="h-6 text-xs leading-6">
@@ -294,7 +294,7 @@ export function TqlErrorPreview({
   if (position === undefined) return null;
   const to = Math.max(end ?? position + 1, position + 1);
   return (
-    <pre className="overflow-x-auto rounded-md bg-muted/50 px-3 py-2 font-mono text-xs whitespace-pre-wrap">
+    <pre className="overflow-x-auto rounded-md bg-surface-raised/50 px-3 py-2 font-mono text-xs whitespace-pre-wrap">
       {query.slice(0, position)}
       <mark className="bg-transparent text-destructive underline decoration-destructive decoration-wavy underline-offset-4">
         {query.slice(position, to) || " "}

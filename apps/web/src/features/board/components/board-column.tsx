@@ -5,7 +5,7 @@ import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import { MoreHorizontalIcon, PlusIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -250,7 +250,7 @@ export function BoardColumn({
     <section
       aria-label={compact ? undefined : column.name}
       className={cn(
-        "flex w-72 shrink-0 flex-col rounded-xl border bg-muted/50 transition-[opacity,colors]",
+        "flex w-72 shrink-0 flex-col rounded-xl border bg-surface-raised/50 transition-[opacity,colors]",
         !compact &&
           column.wipLimit &&
           cards.length > column.wipLimit &&
@@ -266,7 +266,7 @@ export function BoardColumn({
           <ColumnHeader column={column} count={cards.length} points={points} ctx={ctx} />
           {/* Radix wraps content in a display:table box that grows to fit the widest card;
               make it a block so long chips truncate inside the column. */}
-          <ScrollArea className="min-h-0 flex-1 [&_[data-slot=scroll-area-viewport]>div]:!block">
+          <ScrollArea className="min-h-0 flex-1" viewportClassName="[&>div]:!block">
             {list}
           </ScrollArea>
         </>

@@ -256,7 +256,7 @@ export async function ProfileProjects({
         <li key={p.id}>
           <Link
             href={`/${slug}/projects/${p.key}` as Route}
-            className="flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50"
+            className="flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-surface-raised/50"
           >
             <ProjectAvatar projectKey={p.key} />
             <span className="min-w-0 flex-1">

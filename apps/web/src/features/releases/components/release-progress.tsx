@@ -17,7 +17,7 @@ export function ReleaseProgress({
   return (
     <div className={cn("space-y-1", className)}>
       <div
-        className="flex h-2 overflow-hidden rounded-full bg-muted"
+        className="flex h-2 overflow-hidden rounded-full bg-surface-raised"
         role="img"
         aria-label={summary}
       >

@@ -143,7 +143,7 @@ export function PriorityIcon({
 }
 
 const STATUS_STYLE: Record<StatusCategory, string> = {
-  todo: "bg-muted text-muted-foreground",
+  todo: "bg-surface-raised text-muted-foreground",
   in_progress: "bg-status-in-progress/12 text-status-in-progress",
   done: "bg-status-done/12 text-status-done",
 };

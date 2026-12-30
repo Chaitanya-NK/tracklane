@@ -4,9 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import type { z } from "zod";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -34,9 +34,7 @@ export function ResetPasswordForm() {
   if (!token || linkError) {
     return (
       <div className="space-y-4">
-        <Alert variant="destructive">
-          <AlertDescription>This reset link is invalid or has expired.</AlertDescription>
-        </Alert>
+        <Alert tone="danger">This reset link is invalid or has expired.</Alert>
         <Button asChild className="w-full">
           <Link href="/forgot-password">Request a new link</Link>
         </Button>
@@ -61,9 +59,7 @@ export function ResetPasswordForm() {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
         {form.formState.errors.root ? (
-          <Alert variant="destructive">
-            <AlertDescription>{form.formState.errors.root.message}</AlertDescription>
-          </Alert>
+          <Alert tone="danger">{form.formState.errors.root.message}</Alert>
         ) : null}
         <FormField
           control={form.control}

@@ -11,10 +11,10 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { DatePicker } from "@/components/shared/date-picker";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -248,15 +248,11 @@ function CreateIssueForm({
   return (
     <>
       {noProjects ? (
-        <Alert>
-          <AlertDescription>Create a project first — issues live inside projects.</AlertDescription>
-        </Alert>
+        <Alert>Create a project first — issues live inside projects.</Alert>
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
           {create.result.serverError ? (
-            <Alert variant="destructive">
-              <AlertDescription>{create.result.serverError.message}</AlertDescription>
-            </Alert>
+            <Alert tone="danger">{create.result.serverError.message}</Alert>
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -300,11 +296,7 @@ function CreateIssueForm({
               <Skeleton className="h-32 w-full" />
             </div>
           ) : !options.canCreate ? (
-            <Alert>
-              <AlertDescription>
-                Your role can view issues in this project but not create them.
-              </AlertDescription>
-            </Alert>
+            <Alert>Your role can view issues in this project but not create them.</Alert>
           ) : (
             <>
               <Field data-invalid={Boolean(titleError) || undefined}>
@@ -349,7 +341,7 @@ function CreateIssueForm({
                     {files.map((file, i) => (
                       <li
                         key={`${file.name}-${i}`}
-                        className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs"
+                        className="inline-flex items-center gap-1 rounded-md bg-surface-raised px-2 py-0.5 text-xs"
                       >
                         {file.name}
                         <button

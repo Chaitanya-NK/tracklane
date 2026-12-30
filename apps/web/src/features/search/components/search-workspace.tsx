@@ -14,7 +14,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { ColumnsPicker } from "@/components/shared/columns-picker";
 import { EmptyState } from "@/components/shared/empty-state";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import {
@@ -146,8 +146,6 @@ export function SearchWorkspace({
         <div className="flex flex-wrap items-center gap-2">
           <ToggleGroup
             type="single"
-            variant="outline"
-            size="sm"
             value={showBasic ? "basic" : "tql"}
             onValueChange={(value) => value && setMode(value as "basic" | "tql")}
             aria-label="Query mode"
@@ -210,16 +208,15 @@ export function SearchWorkspace({
       </div>
 
       {!outcome.ok ? (
-        <Alert variant="destructive">
-          <AlertTitle>The query has an error</AlertTitle>
-          <AlertDescription className="space-y-2">
+        <Alert tone="danger" title="The query has an error">
+          <div className="space-y-2">
             <p>{outcome.error.message}</p>
             <TqlErrorPreview
               query={query}
               position={outcome.error.position}
               end={outcome.error.end}
             />
-          </AlertDescription>
+          </div>
         </Alert>
       ) : outcome.issues.length === 0 ? (
         <EmptyState

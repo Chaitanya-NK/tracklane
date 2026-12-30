@@ -13,7 +13,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -119,7 +119,7 @@ export function ViewTabs({
                   <Settings2Icon aria-hidden="true" /> Rename and share…
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(view)}>
+                <DropdownMenuItem destructive onSelect={() => setDeleting(view)}>
                   <Trash2Icon aria-hidden="true" /> Delete view
                 </DropdownMenuItem>
               </DropdownMenuContent>

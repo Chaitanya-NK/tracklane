@@ -161,7 +161,7 @@ export function BurndownChart({
               y={p.scope}
               r={5}
               fill="var(--color-scope)"
-              stroke="var(--background)"
+              stroke="var(--kn-background)"
               label={{ value: `+${p.added}`, position: "top", fontSize: 10 }}
             />
           ))}
@@ -370,7 +370,7 @@ export function BreakdownChart({
 }
 
 const cycleConfig = {
-  count: { label: "Issues", color: "var(--chart-2)" },
+  count: { label: "Issues", color: "var(--color-chart-2)" },
 } satisfies ChartConfig;
 
 /** Histogram of cycle times. */
@@ -403,11 +403,11 @@ export function CycleTimeChart({ buckets }: { buckets: { name: string; count: nu
 }
 
 const DONUT_COLORS = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
+  "var(--color-chart-1)",
+  "var(--color-chart-2)",
+  "var(--color-chart-3)",
+  "var(--color-chart-4)",
+  "var(--color-chart-5)",
 ];
 
 /** Share of issues per value, as a donut with the total in the middle. */

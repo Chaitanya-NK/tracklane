@@ -4,7 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils";
 
 const STYLE: Record<SlaState, string> = {
-  running: "bg-muted text-foreground",
+  running: "bg-surface-raised text-foreground",
   at_risk: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
   breached: "bg-destructive/15 text-destructive",
   met: "bg-status-done/15 text-status-done",

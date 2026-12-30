@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
 import { Toggle } from "@/components/ui/toggle";
@@ -351,7 +351,7 @@ export function Timeline({
   // Open (and re-zoom) with today in view, a little in from the left edge.
   useEffect(() => {
     const viewport = scrollRoot.current?.querySelector<HTMLElement>(
-      "[data-slot=scroll-area-viewport]",
+      "[data-radix-scroll-area-viewport]",
     );
     if (viewport) viewport.scrollLeft = Math.max(0, todayOffset - 7 * dayWidth);
   }, [todayOffset, dayWidth]);
@@ -359,13 +359,7 @@ export function Timeline({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-3">
-        <ToggleGroup
-          type="single"
-          variant="outline"
-          size="sm"
-          value={zoom}
-          onValueChange={(v) => v && setZoom(v as Zoom)}
-        >
+        <ToggleGroup type="single" value={zoom} onValueChange={(v) => v && setZoom(v as Zoom)}>
           <ToggleGroupItem value="weeks">Weeks</ToggleGroupItem>
           <ToggleGroupItem value="months">Months</ToggleGroupItem>
           <ToggleGroupItem value="quarters">Quarters</ToggleGroupItem>
@@ -422,7 +416,7 @@ export function Timeline({
                     "absolute h-4 truncate rounded px-1.5 text-[10px] leading-4 font-medium",
                     s.state === "active"
                       ? "bg-primary/15 text-primary"
-                      : "bg-muted text-muted-foreground",
+                      : "bg-surface-raised text-muted-foreground",
                   )}
                   style={{
                     top: scale.weeks.length ? 50 : 26,
@@ -480,7 +474,7 @@ export function Timeline({
                     "absolute inset-y-0 border-x border-dashed",
                     s.state === "active"
                       ? "border-primary/20 bg-primary/5"
-                      : "border-border bg-muted/40",
+                      : "border-border bg-surface-raised/40",
                   )}
                   style={{
                     left: daysBetween(range.start, s.start) * dayWidth,
@@ -560,7 +554,7 @@ export function Timeline({
             {loose.length ? (
               <>
                 <div
-                  className="sticky left-0 border-b bg-muted/40 px-3 py-1.5 text-xs font-medium text-muted-foreground"
+                  className="sticky left-0 border-b bg-surface-raised/40 px-3 py-1.5 text-xs font-medium text-muted-foreground"
                   style={{ width: LABEL_WIDTH }}
                 >
                   Scheduled work without an epic

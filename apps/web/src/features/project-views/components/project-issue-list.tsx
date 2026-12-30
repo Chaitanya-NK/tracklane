@@ -15,7 +15,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { Fragment, useMemo, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ColumnsPicker } from "@/components/shared/columns-picker";
 import { EmptyState } from "@/components/shared/empty-state";
 import { TimeAgo } from "@/components/shared/time-ago";
@@ -323,7 +323,7 @@ export function ProjectIssueList({
                 return (
                   <Fragment key={group.key}>
                     {groupBy !== "none" ? (
-                      <TableRow className="bg-muted/40 hover:bg-muted/40">
+                      <TableRow className="bg-surface-raised/40 hover:bg-surface-raised/40">
                         <TableCell colSpan={colSpan} className="py-1.5">
                           <button
                             type="button"

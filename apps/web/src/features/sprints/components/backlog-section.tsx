@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import { ChevronRightIcon, MoreHorizontalIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { type ReactNode, useState } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { parseDateValue } from "@/components/shared/date-picker";
 import { Badge } from "@/components/ui/badge";
@@ -85,7 +85,7 @@ function CapacityBar({
       <TooltipTrigger asChild>
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <span
-            className="h-1.5 w-24 overflow-hidden rounded-full bg-muted"
+            className="h-1.5 w-24 overflow-hidden rounded-full bg-surface-raised"
             role="meter"
             aria-label="Capacity used"
             aria-valuemin={0}
@@ -111,7 +111,7 @@ function CapacityBar({
 }
 
 const CATEGORY_TONE = {
-  todo: "bg-muted text-muted-foreground",
+  todo: "bg-surface-raised text-muted-foreground",
   in_progress: "bg-status-in-progress/12 text-status-in-progress",
   done: "bg-status-done/12 text-status-done",
 } as const;
@@ -204,11 +204,11 @@ export function BacklogSection({
   const done = cards.filter((c) => c.status.category === "done").length;
 
   return (
-    <Collapsible open={open} onOpenChange={setOpen} asChild>
+    <Collapsible open={open} onOpenChange={setOpen}>
       <section
         aria-label={sprint?.name ?? "Backlog"}
         className={cn(
-          "rounded-lg border bg-muted/30",
+          "rounded-lg border bg-surface-raised/30",
           sprint?.state === "active" && "border-primary/30",
         )}
       >
@@ -261,10 +261,7 @@ export function BacklogSection({
                       {sprint.state === "planned" ? (
                         <>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            variant="destructive"
-                            onSelect={() => setDialog("delete")}
-                          >
+                          <DropdownMenuItem destructive onSelect={() => setDialog("delete")}>
                             <Trash2Icon aria-hidden="true" /> Delete sprint
                           </DropdownMenuItem>
                         </>

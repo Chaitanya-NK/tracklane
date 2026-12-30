@@ -35,7 +35,7 @@ import {
 } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useOptimistic, useState, useTransition } from "react";
-import { toast } from "sonner";
+import { toast } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -257,7 +257,7 @@ function StatusRow({
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={onEdit}>Edit</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem variant="destructive" onSelect={onDelete}>
+            <DropdownMenuItem destructive onSelect={onDelete}>
               Delete
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -569,7 +569,7 @@ function TransitionGrid({ slug, projectKey, statuses, restrict, transitions, can
             Transitions: rows are the current status, columns the new one
           </caption>
           <thead>
-            <tr className="border-b bg-muted/40">
+            <tr className="border-b bg-surface-raised/40">
               <th
                 scope="col"
                 className="px-3 py-2 text-left text-xs font-medium text-muted-foreground"
@@ -591,7 +591,7 @@ function TransitionGrid({ slug, projectKey, statuses, restrict, transitions, can
                 </th>
                 {statuses.map((to) =>
                   from.id === to.id ? (
-                    <td key={to.id} className="bg-muted/30" aria-label="Same status" />
+                    <td key={to.id} className="bg-surface-raised/30" aria-label="Same status" />
                   ) : (
                     <td key={to.id} className="px-2 py-1 text-center">
                       <TransitionCell
