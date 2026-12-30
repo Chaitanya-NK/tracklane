@@ -32,7 +32,7 @@ features/<name>/     One folder per domain (issues, board, sprints, search…)
   server/            actions.ts (mutations) · queries.ts (reads) · service.ts (rules)
   schemas.ts         zod schemas shared by forms, actions and the API
   index.ts           The feature's public surface — import features only through this
-components/ui/       shadcn/ui primitives (generated; keep edits minimal and commented)
+components/ui/       UI primitives: thin adapters over Kinetic UI (see "UI components")
 components/shared/   App-wide building blocks (app shell, empty states, page header…)
 components/providers Client providers (theme, tooltip, toasts; query/realtime later)
 config/              Static configuration (navigation, site metadata)
@@ -42,6 +42,26 @@ env.ts               Typed environment variables
 
 ESLint blocks deep imports into another feature (`@/features/x/components/...`). Expose what
 other code needs from the feature's `index.ts`.
+
+### UI components
+
+Components come from [Kinetic UI](https://github.com/Chaitanya-NK/kinetic-ui) (`@kineticui/ui`,
+`@kineticui/core` from npm). App code imports only from `@/components/ui/<name>`, never from
+`@kineticui/ui` directly, so each file there is the single place that bridges an API difference:
+
+- Most files only re-export Kinetic parts under shadcn's names.
+- `card`, `input`, `input-group`, `table`, `tabs`, `kbd` and `popover` wrap Kinetic parts where
+  the behaviour differs. Examples: Kinetic swaps TableHead and TableHeader; its Input puts
+  className on the inner `<input>`; its TabsTrigger can't take asChild.
+- `avatar`, `breadcrumb`, `pagination`, `calendar`, `chart` and `form` are still local shadcn
+  code. Kinetic's versions take props instead of parts, or wrap a different library.
+
+Tokens are Kinetic's `--kn-*` variables (`globals.css` imports `@kineticui/core/styles.css` and
+`shadcn-compat.css`). Names such as `text-muted-foreground`, `bg-primary` and `bg-popover` still
+work. Two don't: in Kinetic, `accent` is the brand colour and `muted` is secondary text. For a
+subtle background use `bg-surface-raised`. The root layout sets `data-accent="blue"`
+(brand colour) and `data-kn-density="compact"` (36px controls). next-themes sets the
+light/dark class, light by default.
 
 ## Server layering
 
@@ -190,7 +210,7 @@ state = pending`, so two approvers can't both decide) and then applies the statu
   today live, so they're current even if the worker hasn't run.
 - **Charts** (`features/reports`). Burndown, velocity, cumulative flow, created vs resolved,
   breakdowns and workload. The maths is pure and tested in `@tracklane/core/reports`; charts
-  use shadcn `chart` (Recharts) with the validated categorical palette in `--viz-1…5`
+  use the local `chart` (shadcn's Recharts wrapper) with the validated categorical palette in `--viz-1…5`
   (`globals.css`), one y-axis per chart, and a "View data" table under each.
 - **Time tracking** (`features/time`). `worklogs` rows (minutes per day) and
   `issues.time_estimate`. Durations parse like Jira (`1w 2d 3h 30m`, 8-hour days). The Team

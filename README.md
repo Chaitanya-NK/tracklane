@@ -1,7 +1,7 @@
 # Tracklane
 
 A self-hostable, Jira-style project management platform — boards, backlogs, sprints, roadmaps,
-reports, docs, automation and a REST API — built with **Next.js 16**, **shadcn/ui**, **Prisma 7**
+reports, docs, automation and a REST API — built with **Next.js 16**, **Kinetic UI**, **Prisma 7**
 and **PostgreSQL**. Everything runs on free, open-source software.
 
 > **Status:** All planned phases are done (Phase 10, AI, was dropped). See [the roadmap](#roadmap)
