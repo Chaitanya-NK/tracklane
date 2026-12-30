@@ -412,7 +412,7 @@ editable with `issues:update`.
 - **Deployment:** one image (`Dockerfile`) for every process, and `deploy/docker-compose.yml`
   with Postgres and Caddy. See [DEPLOYMENT.md](DEPLOYMENT.md). CI builds the image and boots
   the stack. Production is one EC2 `t4g.small` (Postgres in a container, no RDS) defined in
-  `infra/prod`, run by `deploy/server`, and deployed by Jenkins (`deploy/jenkins`,
+  `infra/prod`, run by `deploy/server`, and deployed by the shared Jenkins (`Jenkinsfile`,
   `scripts/ci.sh`): see [aws.md](aws.md) and [jenkins.md](jenkins.md). The image compiles
   Next.js on the build machine and installs dependencies for the target (`linux/arm64`).
 - **Email:** `EMAIL_TRANSPORT=smtp` (default; Mailpit in development) or `ses`, which uses

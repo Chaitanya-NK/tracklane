@@ -29,7 +29,7 @@ variable "disk_gb" {
 }
 
 variable "ssh_keys" {
-  description = "The public keys that may log in to the server: yours, and the one of Jenkins."
+  description = "The public keys that may log in to the server: yours, and Jenkins' (make key in jenkins-shared-library)."
   type        = list(string)
 
   validation {

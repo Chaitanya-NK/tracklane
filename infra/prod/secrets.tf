@@ -12,12 +12,4 @@ resource "aws_secretsmanager_secret" "prod" {
   }
 }
 
-# What Jenkins on your laptop needs: its password, its keys and the GitHub token.
-resource "aws_secretsmanager_secret" "ci" {
-  name        = "tracklane/ci"
-  description = "Jenkins for Tracklane: admin password, agent and deploy keys, GitHub token."
-
-  lifecycle {
-    prevent_destroy = true
-  }
-}
+# Jenkins' own secrets (jenkins/ci) belong to Chaitanya-NK/jenkins-shared-library.

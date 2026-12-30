@@ -2,7 +2,7 @@
 
 One EC2 server runs everything with Docker Compose: Postgres, the web app, realtime, the
 worker and Caddy (HTTPS). There is **no RDS**: Postgres runs in a container on the server,
-and backups go to S3 every night. [Jenkins](jenkins.md) on your laptop checks, builds and
+and backups go to S3 every night. The shared [Jenkins](jenkins.md) on your laptop checks, builds and
 deploys; GitHub never logs in to the server.
 
 It follows the same pattern as Migration Rehearsal: same AWS account, same Terraform state
@@ -12,14 +12,14 @@ bucket, same SES domain, same kind of server.
 
 Mumbai (`ap-south-1`), running all month, at about ₹96 to the dollar, with 18% GST.
 
-| What                                  | A month                 |
-| ------------------------------------- | ----------------------- |
-| `t4g.small` (Arm, 2 vCPUs, 2 GB)      | ~$8.20 · ₹785           |
-| Public IPv4 address                   | ~$3.65 · ₹350           |
-| 20 GB gp3 disk                        | ~$1.80 · ₹173           |
-| Two secrets (`tracklane/prod`, `/ci`) | $0.80 · ₹77             |
-| S3 backups, SES emails, data transfer | a few rupees            |
-| **Total with GST**                    | **~$17 · about ₹1,640** |
+| What                                  | A month                    |
+| ------------------------------------- | -------------------------- |
+| `t4g.small` (Arm, 2 vCPUs, 2 GB)      | ~$8.20 · ₹785              |
+| Public IPv4 address                   | ~$3.65 · ₹350              |
+| 20 GB gp3 disk                        | ~$1.80 · ₹173              |
+| The secret `tracklane/prod`           | $0.40 · ₹38                |
+| S3 backups, SES emails, data transfer | a few rupees               |
+| **Total with GST**                    | **~$16.50 · about ₹1,600** |
 
 The t4g free trial covers 750 hours a month of **one** `t4g.small` per account, and
 Migration Rehearsal already uses it, so this server is billed.
@@ -34,8 +34,8 @@ $15). **Raise it to about $35** there, or it warns every month once this server 
 | Server, network, role, bucket, secrets | `infra/prod` (Terraform)                                                    |
 | What runs on the server                | `deploy/server/compose.prod.yaml`, started by `deploy/server/up.sh`         |
 | Settings (no secrets)                  | `deploy/server/prod.env`                                                    |
-| Secrets                                | AWS Secrets Manager `tracklane/prod` (server) and `tracklane/ci` (Jenkins)  |
-| Commands from your laptop              | `make help` (wraps `scripts/server.sh`, `scripts/jenkins.sh`)               |
+| Secrets                                | AWS Secrets Manager `tracklane/prod` (server); Jenkins has its own          |
+| Commands from your laptop              | `make help` (wraps `scripts/server.sh`)                                     |
 | Image                                  | `ghcr.io/chaitanya-nk/tracklane:vX.Y.Z`, built for `linux/arm64` by Jenkins |
 
 - **No keys on the server.** It gets AWS access from its role: read its secret, add and
@@ -61,29 +61,21 @@ ssh-keygen -t ed25519 -f ~/.ssh/tracklane_server -C tracklane-server
 
 Put it in `.env`: `SERVER_KEY=~/.ssh/tracklane_server`
 
-### 2. The secret for Jenkins, then Jenkins' keys
+### 2. Jenkins
 
-Terraform makes both secrets. Create the Jenkins one first, because the server must know
-Jenkins' key:
-
-```bash
-cd infra/prod
-terraform init
-# Only the secret for now; the real SSH keys come in step 3.
-terraform apply -target=aws_secretsmanager_secret.ci -var 'ssh_keys=["ssh-ed25519 placeholder"]'
-cd ../..
-make jenkins-secrets     # GitHub login + token, an admin password; it makes the SSH keys
-```
-
-The GitHub token: a [classic token](https://github.com/settings/tokens/new?scopes=repo,write:packages&description=tracklane-jenkins)
-with `repo` and `write:packages`.
+Tracklane uses the shared Jenkins: [jenkins-shared-library](https://github.com/Chaitanya-NK/jenkins-shared-library).
+If it isn't set up yet, follow its README there (`make import FROM=rehearsal/ci` brings over
+Migration Rehearsal's Jenkins, or `make secrets` starts fresh). You need its public key in the
+next step: `make -s key` in that repository.
 
 ### 3. The server
 
 ```bash
-printf 'ssh_keys = ["%s", "%s"]\n' "$(cat ~/.ssh/tracklane_server.pub)" "$(make -s jenkins-key)" > infra/prod/terraform.tfvars
+jenkins_key="$(make -s -C ../jenkins-shared-library key)"   # where you cloned it
+printf 'ssh_keys = ["%s", "%s"]\n' "$(cat ~/.ssh/tracklane_server.pub)" "$jenkins_key" > infra/prod/terraform.tfvars
 cd infra/prod
-terraform plan      # read it: a VPC, a server, an address, a role, a bucket, two secrets
+terraform init
+terraform plan      # read it: a VPC, a server, an address, a role, a bucket, a secret
 terraform apply
 cd ../..
 ```
@@ -123,7 +115,7 @@ Run it again any time to change a value; it reaches the server with the next dep
 
 ### 7. First release
 
-Start Jenkins (`make jenkins`), open **Tracklane → Production → Build with Parameters**, and
+Start Jenkins (`make up` in jenkins-shared-library), open **Tracklane → Production → Build with Parameters**, and
 press **Deploy** when it asks. See [jenkins.md](jenkins.md). The first start needs a minute
 for the HTTPS certificate.
 

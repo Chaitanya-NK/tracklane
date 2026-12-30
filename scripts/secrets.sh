@@ -5,7 +5,7 @@
 #   secrets.sh push SECRET NAME...     store these variables from your shell
 #   secrets.sh remove SECRET NAME...   delete them
 #   secrets.sh run SECRET -- COMMAND   run a command with the values in its environment
-# SECRET is tracklane/prod or tracklane/ci. It uses its own variables, not AWS_PROFILE,
+# SECRET is tracklane/prod. It uses its own variables, not AWS_PROFILE,
 # because those may belong to your employer's account:
 #   TRACKLANE_AWS_PROFILE      default atrium-infra
 #   TRACKLANE_AWS_CONFIG_FILE  optional, another AWS config file
@@ -45,7 +45,7 @@ command="${1:-}"
 secret="${2:-}"
 case "$command" in
   list | push | remove | run)
-    [[ "$secret" =~ ^tracklane/(prod|ci)$ ]] || { echo "Name tracklane/prod or tracklane/ci." >&2 && exit 1; }
+    [ "$secret" = tracklane/prod ] || { echo "Name tracklane/prod. (Jenkins' secrets are in jenkins-shared-library.)" >&2 && exit 1; }
     check_account
     ;;
   *) sed -n '2,11s/^# \{0,1\}//p' "$0" && exit 1 ;;
