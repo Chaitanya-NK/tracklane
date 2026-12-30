@@ -75,6 +75,12 @@ domain with the provider so mail isn't flagged as spam.
 Variables marked **build** are compiled into the browser bundle. After changing them, rebuild
 with `--build`.
 
+## Our own production: AWS with Jenkins
+
+The maintainers' installation runs on one EC2 `t4g.small` (no RDS), deployed by Jenkins on a
+laptop: see [aws.md](aws.md) and [jenkins.md](jenkins.md). The rest of this page is the
+generic way to run Tracklane on any server.
+
 ## Deploy on a VM
 
 1. **Get a server** with Docker and the compose plugin (Ubuntu 24.04:

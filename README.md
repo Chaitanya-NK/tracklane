@@ -71,6 +71,7 @@ cp deploy/.env.example deploy/.env   # set DOMAIN, NEXT_PUBLIC_APP_URL, secrets,
 docker compose -f deploy/docker-compose.yml up -d --build
 ```
 
+Our own production runs on AWS EC2 with Jenkins: [docs/aws.md](docs/aws.md).
 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) lists every environment variable and covers DNS,
 updates, backups and other layouts.
 
