@@ -27,6 +27,27 @@ GitHub Actions keeps running too, until Jenkins has proven itself.
 Each is a command of `scripts/ci.sh`, so you can run it without Jenkins: `scripts/ci.sh web`.
 To change the list, edit `Jenkinsfile`.
 
+## Releases
+
+Production's stages: **Choose the version → Check and build → Approve → Publish → Deploy →
+Smoke test → Release**. A release is a tag `vX.Y.Z`, an image `ghcr.io/chaitanya-nk/tracklane:vX.Y.Z`,
+and a GitHub Release with notes grouped from the commit subjects since the version before
+(`feat:` → Features, `fix:` → Fixes, `!` → Breaking changes). Write commit subjects for people.
+
+Each image knows which build it is: version, commit, Production run number and build time.
+`/api/health` reports them, and the user menu shows "Tracklane v0.2.0 · build 7" (hover for the
+commit and time).
+
+The **Smoke test** stage (`scripts/smoke.sh`) checks the live site from outside, and each check
+shows in the run's **Tests** tab:
+
+- it runs this version, commit and build; the database answers
+- the health check answers within 2 s, and the sign-in page within 3 s
+- sign-in, the REST API, live updates and the app manifest behave as they should
+- HTTP leads to HTTPS, the certificate is good for 14 more days, and the security headers are set
+
+If any check fails, the version before comes back and there is no GitHub Release.
+
 ## Every day
 
 In your clone of jenkins-shared-library:

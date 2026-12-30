@@ -39,7 +39,10 @@ ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL \
     SKIP_ENV_VALIDATION=1 \
     NODE_ENV=production
 
-RUN pnpm --filter @tracklane/db exec prisma generate \
+# Next.js keeps its compile cache in .next/cache. A cache mount carries it from one image
+# build to the next, so a release that changed little compiles in a fraction of the time.
+RUN --mount=type=cache,id=next-cache,target=/app/apps/web/.next/cache \
+    pnpm --filter @tracklane/db exec prisma generate \
  && cd apps/web && node_modules/.bin/next build
 
 # ── Dependencies for the target processor ───────────────────────────────────────────────
@@ -58,11 +61,23 @@ RUN --mount=type=cache,id=pnpm-store-target,target=/pnpm/store \
 COPY --from=build --chown=node:node /app/packages/db/src/generated /app/packages/db/src/generated
 COPY --from=build --chown=node:node /app/apps/web/.next /app/apps/web/.next
 
+# Which build this is (Jenkins passes them; see scripts/ci.sh image). The app reports them at
+# /api/health and in the user menu. Last, so a new build number reuses every layer above.
 ARG VERSION=dev
+ARG COMMIT=
+ARG BUILT_AT=
+ARG RELEASE_BUILD=
 ENV NODE_ENV=production \
-    APP_VERSION=$VERSION
-LABEL org.opencontainers.image.source="https://github.com/Chaitanya-NK/tracklane" \
-      org.opencontainers.image.version=$VERSION
+    APP_VERSION=$VERSION \
+    APP_COMMIT=$COMMIT \
+    APP_BUILD=$RELEASE_BUILD \
+    APP_BUILT_AT=$BUILT_AT
+LABEL org.opencontainers.image.title="Tracklane" \
+      org.opencontainers.image.source="https://github.com/Chaitanya-NK/tracklane" \
+      org.opencontainers.image.url="https://tracklane.chaitanya-nk.com" \
+      org.opencontainers.image.version=$VERSION \
+      org.opencontainers.image.revision=$COMMIT \
+      org.opencontainers.image.created=$BUILT_AT
 # Attachment and avatar storage (mount a volume here).
 RUN mkdir -p /app/.data/uploads && chown -R node:node /app/.data
 USER node

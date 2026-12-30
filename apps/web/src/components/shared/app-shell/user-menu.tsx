@@ -33,9 +33,11 @@ import { initials } from "@/lib/format";
 
 interface UserMenuProps {
   user: { name: string; email: string; image: string | null };
+  /** Which build runs, e.g. "v0.2.0 · build 7", with its commit and build time. */
+  release?: { label: string; detail: string };
 }
 
-function UserAvatar({ user }: UserMenuProps) {
+function UserAvatar({ user }: Pick<UserMenuProps, "user">) {
   return (
     <Avatar className="size-8">
       {user.image ? <AvatarImage src={user.image} alt="" /> : null}
@@ -44,7 +46,7 @@ function UserAvatar({ user }: UserMenuProps) {
   );
 }
 
-export function UserMenu({ user }: UserMenuProps) {
+export function UserMenu({ user, release }: UserMenuProps) {
   const router = useRouter();
   const { isMobile } = useSidebar();
   const { resolvedTheme, setTheme } = useTheme();
@@ -120,6 +122,17 @@ export function UserMenu({ user }: UserMenuProps) {
               <LogOutIcon aria-hidden="true" />
               Sign out
             </DropdownMenuItem>
+            {release ? (
+              <>
+                <DropdownMenuSeparator />
+                <p
+                  className="px-2 py-1 text-xs text-muted-foreground tabular-nums"
+                  title={release.detail || undefined}
+                >
+                  Tracklane {release.label}
+                </p>
+              </>
+            ) : null}
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

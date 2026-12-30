@@ -57,7 +57,12 @@ image() {
   local site
   site="$(sed -n 's/^SITE_ADDRESS=//p' deploy/server/prod.env)"
   # NEXT_PUBLIC_* values from prod.env are compiled in.
-  local args=(--build-arg "VERSION=$1" --build-arg "NEXT_PUBLIC_APP_URL=https://$site")
+  # The build's identity: Jenkins sets COMMIT, BUILT_AT and RELEASE_BUILD; elsewhere Git and
+  # the clock fill them in.
+  local args=(--build-arg "VERSION=$1" --build-arg "NEXT_PUBLIC_APP_URL=https://$site"
+    --build-arg "COMMIT=${COMMIT:-$(git rev-parse HEAD)}"
+    --build-arg "BUILT_AT=${BUILT_AT:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
+    --build-arg "RELEASE_BUILD=${RELEASE_BUILD:-}")
   for name in NEXT_PUBLIC_APP_LOCALE NEXT_PUBLIC_VAPID_PUBLIC_KEY; do
     args+=(--build-arg "$name=$(sed -n "s/^$name=//p" deploy/server/prod.env)")
   done
