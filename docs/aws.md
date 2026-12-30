@@ -51,7 +51,13 @@ $15). **Raise it to about $35** there, or it warns every month once this server 
 
 Run everything on your laptop, from the repository, with `.env` loaded
 (`set -a; source .env; set +a`). You need the AWS CLI signed in with an administrator
-profile (`atrium-infra`, or set `TRACKLANE_AWS_PROFILE`): `make aws-login`.
+profile (`atrium-infra`, or set `TRACKLANE_AWS_PROFILE`): `make aws-login`. Terraform reads the
+usual AWS variables, so point them at the same sign-in in that terminal:
+
+```bash
+export AWS_PROFILE="${TRACKLANE_AWS_PROFILE:-atrium-infra}"
+[ -n "${TRACKLANE_AWS_CONFIG_FILE:-}" ] && export AWS_CONFIG_FILE="${TRACKLANE_AWS_CONFIG_FILE/#\~/$HOME}"
+```
 
 ### 1. Your SSH key
 
