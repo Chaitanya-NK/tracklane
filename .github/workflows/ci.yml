@@ -158,8 +158,10 @@ jobs:
         run: |
           set -e
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/sign-in)" = 200
+          # The image trusts the origin it was built for (NEXT_PUBLIC_APP_URL is compiled in).
+          site="$(sed -n 's/^SITE_ADDRESS=//p' deploy/server/prod.env)"
           curl -fsS -X POST http://localhost/api/auth/sign-up/email \
-            -H 'content-type: application/json' -H 'origin: http://localhost' \
+            -H 'content-type: application/json' -H "origin: https://$site" \
             -d '{"name":"CI","email":"ci@example.com","password":"ci-password-123"}' | grep -q '"user"'
           curl -fsS "http://localhost/api/realtime/?EIO=4&transport=polling" | grep -q '"sid"'
           docker inspect --format '{{.Architecture}}' ghcr.io/chaitanya-nk/tracklane:v0.0.0-ci | grep -qx arm64
