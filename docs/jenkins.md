@@ -7,7 +7,7 @@ This repository holds only `Jenkinsfile`, which lists Tracklane's checks.
 
 | Job                        | When                         | What                                                                                                 |
 | -------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Tracklane → CI**         | Every commit on every branch | All checks; GitHub shows the result next to the commit. On `main` it also builds the image.          |
+| **Tracklane → CI**         | Every commit on every branch | All checks; GitHub shows the result next to the commit.                                              |
 | **Tracklane → Production** | When you start it            | All checks on `main`, the Arm image, a scan, **your approval**, the deployment and a live smoke test |
 
 If the new version fails its smoke test, **Production** puts the previous version back.
@@ -21,7 +21,7 @@ GitHub Actions keeps running too, until Jenkins has proven itself.
 4. No known high or critical vulnerability in production dependencies (`pnpm audit`)
 5. End-to-end: migrations apply, the schema matches them, the seed loads, the app builds,
    and the Playwright suite passes against a real Postgres
-6. (main and Production) The `linux/arm64` image builds and has no critical vulnerability
+6. (Production; GitHub Actions on every push to main) The `linux/arm64` image builds and has no critical vulnerability
    with a fix (Trivy)
 
 Each is a command of `scripts/ci.sh`, so you can run it without Jenkins: `scripts/ci.sh web`.

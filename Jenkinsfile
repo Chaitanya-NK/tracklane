@@ -14,10 +14,11 @@ standardPipeline(
       'Known vulnerabilities': 'scripts/ci.sh vulnerabilities',
     ]],
     [name: 'End-to-end', run: 'scripts/ci.sh e2e'],
-    // CI builds the image on main only, because it takes a while.
+    // Only Production builds the image: on an Intel/AMD laptop the Arm build is emulated and
+    // takes the better part of an hour. GitHub Actions checks it on every push to main.
     [name: 'Build image', run: 'scripts/ci.sh image "$VERSION"', images: true],
     [name: 'Scan image', run: 'scripts/ci.sh scan "$VERSION"', images: true],
   ],
-  imagesOn: ['main'],
+  imagesOn: [],
   archive: ['apps/web/playwright-report/**'],
 )
