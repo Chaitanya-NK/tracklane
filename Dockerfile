@@ -51,7 +51,8 @@ RUN --mount=type=cache,id=pnpm-store-target,target=/pnpm/store \
     CI=true pnpm install --frozen-lockfile \
  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
       /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
-      /usr/local/bin/pnpm /usr/local/bin/pnpx /pnpm /root/.cache
+      /usr/local/bin/pnpm /usr/local/bin/pnpx /root/.cache \
+ && find /pnpm -mindepth 1 -maxdepth 1 ! -name store -exec rm -rf {} +
 # The generated Prisma client is plain TypeScript/WASM and the .next output is JavaScript,
 # so both carry over from the build machine.
 COPY --from=build --chown=node:node /app/packages/db/src/generated /app/packages/db/src/generated
