@@ -4,7 +4,7 @@ import { workspaceNameSchema, workspaceSlugSchema } from "@tracklane/core";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAction } from "next-safe-action/hooks";
 import { useForm } from "react-hook-form";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import {

@@ -10,8 +10,8 @@ import {
 import { BellRingIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect, useOptimistic, useState, useSyncExternalStore, useTransition } from "react";
-import { toast } from "@/components/ui/sonner";
-import { Alert } from "@/components/ui/alert";
+import { toast } from "sonner";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Spinner } from "@/components/ui/spinner";
@@ -208,15 +208,19 @@ function PushSetup({
         </p>
       </div>
       {!vapidPublicKey ? (
-        <Alert title="Browser notifications aren’t turned on for this site">
-          {process.env.NODE_ENV === "production" ? (
-            "Your inbox and email still get every update. An administrator can turn push on with VAPID keys (see docs/DEPLOYMENT.md)."
-          ) : (
-            <>
-              Run <code>bash .devcontainer/setup.sh</code> to generate the VAPID keys, then restart{" "}
-              <code>pnpm dev</code>.
-            </>
-          )}
+        <Alert>
+          <BellRingIcon />
+          <AlertTitle>Browser notifications aren&apos;t turned on for this site</AlertTitle>
+          <AlertDescription>
+            {process.env.NODE_ENV === "production" ? (
+              "Your inbox and email still get every update. An administrator can turn push on with VAPID keys (see docs/DEPLOYMENT.md)."
+            ) : (
+              <>
+                Run <code>bash .devcontainer/setup.sh</code> to generate the VAPID keys, then
+                restart <code>pnpm dev</code>.
+              </>
+            )}
+          </AlertDescription>
         </Alert>
       ) : !supported ? (
         <p className="text-sm text-muted-foreground">

@@ -18,7 +18,7 @@ import { ChevronDownIcon, Rows3Icon } from "lucide-react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useMemo, useOptimistic, useState, useTransition } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -306,7 +306,7 @@ export function Board({
                       <div
                         key={column.id}
                         className={cn(
-                          "w-72 shrink-0 rounded-lg border bg-surface-raised/50",
+                          "w-72 shrink-0 rounded-lg border bg-muted/50",
                           reachable && !reachable.has(column.id) && "opacity-40",
                         )}
                       >

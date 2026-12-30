@@ -52,7 +52,7 @@ async function Roadmap({ params }: { params: Props["params"] }) {
             <section
               key={col.id}
               aria-labelledby={`col-${col.id}`}
-              className="space-y-3 rounded-xl bg-surface-raised/40 p-3"
+              className="space-y-3 rounded-xl bg-muted/40 p-3"
             >
               <h2 id={`col-${col.id}`} className="flex items-baseline justify-between">
                 <span className="font-semibold">{col.title}</span>

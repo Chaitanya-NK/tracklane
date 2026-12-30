@@ -43,7 +43,7 @@ export function DependencyGraph({
           Circular dependency: {cycleKeys.join(", ")}. Those links aren&apos;t drawn.
         </p>
       ) : null}
-      <div className="overflow-auto rounded-lg border bg-surface-raised/30 p-6">
+      <div className="overflow-auto rounded-lg border bg-muted/30 p-6">
         <div className="relative" style={{ width, height }}>
           <svg
             width={width}

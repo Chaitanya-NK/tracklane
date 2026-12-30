@@ -4,11 +4,11 @@ import { TimeAgo } from "@/components/shared/time-ago";
 import { DownloadIcon, FileIcon, PaperclipIcon, Trash2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
-import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { useRef, useState } from "react";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
-import { FileButton, FileDropzone } from "@/components/ui/file";
+import { Input } from "@/components/ui/input";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { formatBytes } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -42,6 +42,7 @@ export function IssueAttachments({
   maxUploadMb: number;
 }) {
   const router = useRouter();
+  const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [toRemove, setToRemove] = useState<AttachmentItem | null>(null);
@@ -111,28 +112,36 @@ export function IssueAttachments({
         </h2>
         {canUpload ? (
           <>
-            <FileButton multiple onFiles={(picked) => void upload(picked)} disabled={uploading > 0}>
-              {({ open }) => (
-                <Button variant="ghost" size="sm" onClick={open} disabled={uploading > 0}>
-                  {uploading > 0 ? <Spinner /> : <PaperclipIcon aria-hidden="true" />}
-                  {uploading > 0 ? "Uploading…" : "Attach"}
-                </Button>
-              )}
-            </FileButton>
+            <Input
+              ref={input}
+              type="file"
+              multiple
+              className="hidden"
+              tabIndex={-1}
+              aria-label="Upload attachments"
+              onChange={(e) => {
+                if (e.target.files?.length) void upload(e.target.files);
+                e.target.value = "";
+              }}
+            />
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => input.current?.click()}
+              disabled={uploading > 0}
+            >
+              {uploading > 0 ? <Spinner /> : <PaperclipIcon aria-hidden="true" />}
+              {uploading > 0 ? "Uploading…" : "Attach"}
+            </Button>
           </>
         ) : null}
       </div>
 
       {attachments.length === 0 ? (
         canUpload ? (
-          <FileDropzone
-            multiple
-            onFiles={(picked) => void upload(picked)}
-            title="Drop files here, or click to choose"
-            hint={`Up to ${maxUploadMb} MB each.`}
-            disabled={uploading > 0}
-            className="py-6"
-          />
+          <p className="rounded-md border border-dashed px-3 py-4 text-center text-sm text-muted-foreground">
+            Drop files here or use Attach. Up to {maxUploadMb} MB each.
+          </p>
         ) : (
           <p className="text-sm text-muted-foreground">No attachments.</p>
         )
@@ -147,7 +156,7 @@ export function IssueAttachments({
                   href={url}
                   target="_blank"
                   rel="noopener"
-                  className="flex h-28 items-center justify-center bg-surface-raised"
+                  className="flex h-28 items-center justify-center bg-muted"
                 >
                   {PREVIEWABLE.has(a.contentType) ? (
                     // eslint-disable-next-line @next/next/no-img-element -- authenticated, streamed by our API

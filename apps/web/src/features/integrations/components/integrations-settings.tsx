@@ -5,7 +5,7 @@ import { FileUpIcon, GitBranchIcon, HashIcon, PlugIcon } from "lucide-react";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { CopySecret } from "@/features/api-tokens";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -27,7 +27,6 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
-import { FileInput } from "@/components/ui/file";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -141,7 +140,7 @@ function GitHubCard({
           </Field>
         </FieldGroup>
         {state || secret ? (
-          <div className="space-y-2 rounded-md border bg-surface-raised/30 p-3 text-sm">
+          <div className="space-y-2 rounded-md border bg-muted/30 p-3 text-sm">
             <p className="font-medium">Add a webhook in GitHub → Settings → Webhooks</p>
             <p className="text-muted-foreground">
               Payload URL, content type <span className="font-mono">application/json</span>, events:
@@ -319,12 +318,11 @@ function CsvImportCard({
           </Field>
           <Field className="min-w-56 flex-1">
             <FieldLabel htmlFor="csv-file">CSV file</FieldLabel>
-            <FileInput
+            <Input
               id="csv-file"
+              type="file"
               accept=".csv,text/csv"
-              placeholder="Choose a CSV file"
-              value={file ? [file] : []}
-              onValueChange={(files) => setFile(files[0] ?? null)}
+              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
             />
           </Field>
           <Button

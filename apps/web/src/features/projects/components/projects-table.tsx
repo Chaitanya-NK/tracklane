@@ -13,7 +13,7 @@ import {
 import type { Route } from "next";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { TimeAgo } from "@/components/shared/time-ago";
 import { UserAvatar } from "@/components/shared/user-avatar";
@@ -163,6 +163,8 @@ export function ProjectsTable({ slug, projects }: { slug: string; projects: Proj
         </Select>
         <ToggleGroup
           type="single"
+          variant="outline"
+          size="sm"
           className="ml-auto"
           value={view}
           onValueChange={(v) => v && setView(v as "table" | "grid")}

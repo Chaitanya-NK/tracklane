@@ -10,7 +10,7 @@ const UNIT: Record<WorkloadMetric, string> = { hours: "h", points: " pts", issue
 
 function shade(value: number, max: number, over: boolean) {
   if (over) return "bg-red-500/80 text-white dark:bg-red-600";
-  if (!value) return "bg-surface-raised/40 text-muted-foreground/60";
+  if (!value) return "bg-muted/40 text-muted-foreground/60";
   const ratio = value / max;
   if (ratio > 0.85) return "bg-blue-600 text-white dark:bg-blue-500";
   if (ratio > 0.6) return "bg-blue-500/70 text-white";
@@ -123,19 +123,19 @@ export function WorkloadHeatmap({
         <span className="ml-auto flex gap-1 text-sm">
           <Link
             href={href({ shift: -1 }) as Route}
-            className="rounded border px-2 py-1 hover:bg-surface-raised"
+            className="rounded border px-2 py-1 hover:bg-muted"
           >
             ← Earlier
           </Link>
           <Link
             href={href({ shift: 0 }) as Route}
-            className="rounded border px-2 py-1 hover:bg-surface-raised"
+            className="rounded border px-2 py-1 hover:bg-muted"
           >
             Today
           </Link>
           <Link
             href={href({ shift: 1 }) as Route}
-            className="rounded border px-2 py-1 hover:bg-surface-raised"
+            className="rounded border px-2 py-1 hover:bg-muted"
           >
             Later →
           </Link>
@@ -143,11 +143,9 @@ export function WorkloadHeatmap({
       </div>
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full text-sm" aria-label="Workload by day">
-          <thead className="bg-surface-raised/50 text-xs text-muted-foreground">
+          <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>
-              <th className="sticky left-0 bg-surface-raised/50 px-3 py-2 text-left font-medium">
-                Person
-              </th>
+              <th className="sticky left-0 bg-muted/50 px-3 py-2 text-left font-medium">Person</th>
               {days.map((d) => {
                 const date = new Date(`${d}T00:00:00Z`);
                 return (
@@ -183,7 +181,7 @@ export function WorkloadHeatmap({
                       className={cn(
                         "flex h-8 items-center justify-center rounded text-xs tabular-nums",
                         cell.off
-                          ? "bg-[repeating-linear-gradient(45deg,var(--kn-surface-raised),var(--kn-surface-raised)_4px,transparent_4px,transparent_8px)] text-muted-foreground"
+                          ? "bg-[repeating-linear-gradient(45deg,var(--muted),var(--muted)_4px,transparent_4px,transparent_8px)] text-muted-foreground"
                           : shade(cell.value, max, cell.over),
                       )}
                     >

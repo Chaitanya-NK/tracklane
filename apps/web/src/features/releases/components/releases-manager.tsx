@@ -5,7 +5,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { DatePicker } from "@/components/shared/date-picker";
 import { EmptyState } from "@/components/shared/empty-state";
@@ -193,7 +193,7 @@ export function ReleasesManager({
                           </DropdownMenuItem>
                         )}
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem destructive onSelect={() => setDeleting(row)}>
+                        <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
                           Delete
                         </DropdownMenuItem>
                       </DropdownMenuContent>

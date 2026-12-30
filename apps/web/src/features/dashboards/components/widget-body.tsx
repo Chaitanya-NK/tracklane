@@ -178,7 +178,7 @@ export async function WidgetBody({
       const max = Math.max(1, ...days.map((d) => d.count));
       const tone = (n: number) =>
         !n
-          ? "bg-surface-raised"
+          ? "bg-muted"
           : n / max > 0.75
             ? "bg-emerald-600"
             : n / max > 0.4
@@ -286,7 +286,7 @@ export async function WidgetBody({
               <span>{label}</span>
               <span className="tabular-nums">{pct}%</span>
             </p>
-            <span className="block h-2 overflow-hidden rounded-full bg-surface-raised">
+            <span className="block h-2 overflow-hidden rounded-full bg-muted">
               <span className={cn("block h-full", tone as string)} style={{ width: `${pct}%` }} />
             </span>
           </div>

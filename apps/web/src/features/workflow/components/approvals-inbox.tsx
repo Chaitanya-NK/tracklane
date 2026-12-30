@@ -6,7 +6,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Markdown } from "@/components/shared/markdown";
 import { TimeAgo } from "@/components/shared/time-ago";
@@ -49,7 +49,7 @@ const STATE_BADGE = {
   pending: "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-200",
   approved: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200",
   rejected: "bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200",
-  cancelled: "bg-surface-raised text-muted-foreground",
+  cancelled: "bg-muted text-muted-foreground",
 } as const;
 
 function Decision({ request }: { request: ApprovalRow }) {
@@ -173,9 +173,8 @@ export function ApprovalsInbox({
                   }
                   aria-current={selected?.id === r.id ? "true" : undefined}
                   className={cn(
-                    "block space-y-1 px-4 py-3 transition-colors hover:bg-surface-raised/50",
-                    selected?.id === r.id &&
-                      "bg-surface-raised shadow-[inset_2px_0_0_var(--kn-foreground)]",
+                    "block space-y-1 px-4 py-3 transition-colors hover:bg-muted/50",
+                    selected?.id === r.id && "bg-muted shadow-[inset_2px_0_0_var(--foreground)]",
                   )}
                 >
                   <span className="flex items-center gap-2 text-xs">
@@ -219,7 +218,7 @@ export function ApprovalsInbox({
                 </p>
               </div>
               <div className="overflow-hidden rounded-lg border">
-                <div className="flex items-center justify-between border-b bg-surface-raised/40 px-4 py-2 text-sm">
+                <div className="flex items-center justify-between border-b bg-muted/40 px-4 py-2 text-sm">
                   <span className="font-medium">Approval rule</span>
                   <span className="text-muted-foreground">
                     {ROLE_LABELS[selected.approverRole]}s and above can decide

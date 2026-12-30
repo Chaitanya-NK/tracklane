@@ -32,7 +32,8 @@ features/<name>/     One folder per domain (issues, board, sprints, search…)
   server/            actions.ts (mutations) · queries.ts (reads) · service.ts (rules)
   schemas.ts         zod schemas shared by forms, actions and the API
   index.ts           The feature's public surface — import features only through this
-components/ui/       UI primitives: thin adapters over Kinetic UI (see "UI components")
+components/ui/       shadcn/ui primitives (generated; keep edits minimal and commented).
+                     Colours: Kinetic UI's Ocean theme in globals.css (see the comment there)
 components/shared/   App-wide building blocks (app shell, empty states, page header…)
 components/providers Client providers (theme, tooltip, toasts; query/realtime later)
 config/              Static configuration (navigation, site metadata)
@@ -42,35 +43,6 @@ env.ts               Typed environment variables
 
 ESLint blocks deep imports into another feature (`@/features/x/components/...`). Expose what
 other code needs from the feature's `index.ts`.
-
-### UI components
-
-Components come from [Kinetic UI](https://github.com/Chaitanya-NK/kinetic-ui) (`@kineticui/ui`,
-`@kineticui/core` from npm). App code imports only from `@/components/ui/<name>`, never from
-`@kineticui/ui` directly, so each file there is the single place that bridges an API difference:
-
-- Most files only re-export Kinetic parts under shadcn's names.
-- Some wrap a Kinetic part where it behaves differently from shadcn:
-  - `card`, `input` and `input-group`, for padding and spacing;
-  - `table` and `tabs` (Kinetic swaps TableHead and TableHeader; its TabsTrigger can't take
-    asChild);
-  - `dropdown-menu` and `context-menu`, whose items can't take asChild either;
-  - `avatar`, for any size and square avatars;
-  - `breadcrumb`, which renders Next.js links and so works in server components;
-  - `form`, which is react-hook-form wired to Kinetic's Field parts.
-- Dates use Kinetic's Calendar in `components/shared/date-picker` (clearable, compact). Files use
-  `FileDropzone`, `FileInput` and `FileButton` from `components/ui/file`.
-- Only `chart` is still shadcn's Recharts wrapper: Kinetic's charts have no step lines (burndown)
-  or stacked areas (cumulative flow) yet.
-
-Tokens are Kinetic's `--kn-*` variables (`globals.css` imports `@kineticui/core/styles.css` and
-`shadcn-compat.css`). Names such as `text-muted-foreground`, `bg-primary` and `bg-popover` still
-work. Two don't: in Kinetic, `accent` is the brand colour and `muted` is secondary text. For a
-subtle background use `bg-surface-raised`. The root layout sets `data-accent="blue"`
-(brand colour) and `data-kn-density="compact"` (36px controls). next-themes sets the
-light/dark class, light by default. In light mode Kinetic 0.9.0 highlights hover/selected
-states with white, so `globals.css` makes those a light gray, makes floating panels white, and
-gives the active sidebar item the brand tint.
 
 ## Server layering
 
@@ -219,7 +191,7 @@ state = pending`, so two approvers can't both decide) and then applies the statu
   today live, so they're current even if the worker hasn't run.
 - **Charts** (`features/reports`). Burndown, velocity, cumulative flow, created vs resolved,
   breakdowns and workload. The maths is pure and tested in `@tracklane/core/reports`; charts
-  use the local `chart` (shadcn's Recharts wrapper) with the validated categorical palette in `--viz-1…5`
+  use shadcn `chart` (Recharts) with the validated categorical palette in `--viz-1…5`
   (`globals.css`), one y-axis per chart, and a "View data" table under each.
 - **Time tracking** (`features/time`). `worklogs` rows (minutes per day) and
   `issues.time_estimate`. Durations parse like Jira (`1w 2d 3h 30m`, 8-hour days). The Team

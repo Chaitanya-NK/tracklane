@@ -306,7 +306,7 @@ export function MarkdownEditor({
                 onMouseEnter={() => setActive(i)}
                 className={cn(
                   "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm",
-                  i === active && "bg-surface-raised text-foreground",
+                  i === active && "bg-accent text-accent-foreground",
                 )}
               >
                 <span>{command.label}</span>
@@ -337,7 +337,7 @@ export function MarkdownEditor({
                 onMouseEnter={() => setActive(i)}
                 className={cn(
                   "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm",
-                  i === active && "bg-surface-raised text-foreground",
+                  i === active && "bg-accent text-accent-foreground",
                 )}
               >
                 <UserAvatar user={user} className="size-5" />

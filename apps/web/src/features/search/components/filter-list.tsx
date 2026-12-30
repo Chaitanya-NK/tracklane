@@ -5,7 +5,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -105,7 +105,7 @@ function SavedFilterRow({
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem onSelect={() => setEditing(true)}>Edit details</DropdownMenuItem>
-            <DropdownMenuItem destructive onSelect={() => setDeleting(true)}>
+            <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
               Delete
             </DropdownMenuItem>
           </DropdownMenuContent>

@@ -2,9 +2,9 @@
 
 import { useAction } from "next-safe-action/hooks";
 import { type ReactNode, useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { DatePicker } from "@/components/shared/date-picker";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -58,7 +58,7 @@ function CapacityTable({
       </p>
       <div className="overflow-hidden rounded-md border">
         <table className="w-full text-sm">
-          <thead className="bg-surface-raised/50 text-xs text-muted-foreground">
+          <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>
               <th className="px-2 py-1.5 text-left font-medium">Person</th>
               <th className="w-20 px-2 py-1.5 text-left font-medium">Days off</th>
@@ -118,7 +118,7 @@ function CapacityTable({
               );
             })}
           </tbody>
-          <tfoot className="border-t bg-surface-raised/30 text-xs">
+          <tfoot className="border-t bg-muted/30 text-xs">
             <tr>
               <td className="px-2 py-1.5 font-medium" colSpan={2}>
                 Team
@@ -139,8 +139,10 @@ function CapacityTable({
         </table>
       </div>
       {over ? (
-        <Alert tone="danger">
-          The sprint holds {plan.assigned - plan.total!} points more than the team can take on.
+        <Alert variant="destructive">
+          <AlertDescription>
+            The sprint holds {plan.assigned - plan.total!} points more than the team can take on.
+          </AlertDescription>
         </Alert>
       ) : null}
     </Field>
@@ -234,7 +236,11 @@ export function SprintFormDialog({
   let footerNote: ReactNode = null;
   if (mode === "start" && issueCount === 0) {
     footerNote = (
-      <Alert>This sprint has no issues yet. You can still start it and add issues later.</Alert>
+      <Alert>
+        <AlertDescription>
+          This sprint has no issues yet. You can still start it and add issues later.
+        </AlertDescription>
+      </Alert>
     );
   }
 

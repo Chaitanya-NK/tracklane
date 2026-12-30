@@ -2,7 +2,7 @@
 
 import { CheckIcon, CopyIcon, PencilIcon, RocketIcon } from "lucide-react";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Markdown } from "@/components/shared/markdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

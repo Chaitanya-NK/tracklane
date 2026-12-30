@@ -68,9 +68,7 @@ export function TqlReference() {
           <ul className="space-y-2">
             {EXAMPLES.map(([query, meaning]) => (
               <li key={query}>
-                <code className="block rounded bg-surface-raised px-2 py-1 text-xs break-all">
-                  {query}
-                </code>
+                <code className="block rounded bg-muted px-2 py-1 text-xs break-all">{query}</code>
                 <span className="text-xs text-muted-foreground">{meaning}</span>
               </li>
             ))}

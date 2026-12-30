@@ -12,7 +12,7 @@ import {
 import { MoreHorizontalIcon, PlusIcon, RepeatIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
@@ -159,7 +159,7 @@ export function RecurringManager({
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onSelect={() => setEditing(row)}>Edit</DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem destructive onSelect={() => setDeleting(row)}>
+                    <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(row)}>
                       Delete
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -374,6 +374,7 @@ function RecurringDialog({
                 <FieldLabel>On</FieldLabel>
                 <ToggleGroup
                   type="multiple"
+                  variant="outline"
                   value={weekdays}
                   onValueChange={setWeekdays}
                   className="flex-wrap"

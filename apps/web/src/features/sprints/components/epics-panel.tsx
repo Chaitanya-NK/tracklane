@@ -46,7 +46,7 @@ export function EpicsPanel({
         aria-pressed={selected.length === 0}
         onClick={() => onSelect([])}
         className={cn(
-          "w-full rounded-md border px-3 py-2 text-left text-sm transition-colors hover:bg-surface-raised",
+          "w-full rounded-md border px-3 py-2 text-left text-sm transition-colors hover:bg-muted",
           selected.length === 0 && "border-primary/40 bg-primary/5",
         )}
       >
@@ -67,7 +67,7 @@ export function EpicsPanel({
                   )
                 }
                 className={cn(
-                  "w-full space-y-1.5 rounded-md border bg-background px-3 py-2 text-left transition-colors hover:bg-surface-raised",
+                  "w-full space-y-1.5 rounded-md border bg-background px-3 py-2 text-left transition-colors hover:bg-muted",
                   active && "border-primary/40 bg-primary/5",
                 )}
               >

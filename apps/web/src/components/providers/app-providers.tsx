@@ -12,7 +12,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
       <TooltipProvider delayDuration={300}>
         {children}
-        <Toaster />
+        <Toaster richColors closeButton />
         <ServiceWorker />
       </TooltipProvider>
     </ThemeProvider>

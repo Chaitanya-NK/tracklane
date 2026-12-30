@@ -1,7 +1,7 @@
 "use client";
 
 import { useAction } from "next-safe-action/hooks";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { updateIssueAction } from "../server/actions";
 
 type Patch = Parameters<typeof updateIssueAction>[0]["patch"];

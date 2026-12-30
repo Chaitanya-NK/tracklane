@@ -4,7 +4,7 @@ import { PRIORITIES, PRIORITY_LABELS, type TqlCatalog } from "@tracklane/core";
 import { BotIcon, MoreHorizontalIcon, PlusIcon, XIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { TimeAgo } from "@/components/shared/time-ago";
@@ -224,7 +224,7 @@ export function AutomationManager({
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onSelect={() => setEditing(rule)}>Edit</DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem destructive onSelect={() => setDeleting(rule)}>
+                      <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(rule)}>
                         Delete
                       </DropdownMenuItem>
                     </DropdownMenuContent>

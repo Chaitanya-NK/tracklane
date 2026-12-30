@@ -3,7 +3,7 @@
 import { StarIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useOptimistic, useTransition } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { toggleIssueStarAction, toggleProjectStarAction } from "../server/star-actions";

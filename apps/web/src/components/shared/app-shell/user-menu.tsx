@@ -12,12 +12,13 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { toast } from "@/components/ui/sonner";
-import { Avatar } from "@/components/ui/avatar";
+import { toast } from "sonner";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
@@ -38,7 +39,10 @@ interface UserMenuProps {
 
 function UserAvatar({ user }: Pick<UserMenuProps, "user">) {
   return (
-    <Avatar src={user.image} initials={initials(user.name || user.email)} className="size-8" />
+    <Avatar className="size-8">
+      {user.image ? <AvatarImage src={user.image} alt="" /> : null}
+      <AvatarFallback>{initials(user.name || user.email)}</AvatarFallback>
+    </Avatar>
   );
 }
 
@@ -78,13 +82,13 @@ export function UserMenu({ user, release }: UserMenuProps) {
             align="end"
             sideOffset={4}
           >
-            <div className="flex items-center gap-2 px-2.5 py-2">
+            <DropdownMenuLabel className="flex items-center gap-2 font-normal">
               <UserAvatar user={user} />
-              <div className="grid min-w-0 text-sm leading-tight">
+              <div className="grid text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
                 <span className="truncate text-xs text-muted-foreground">{user.email}</span>
               </div>
-            </div>
+            </DropdownMenuLabel>
             <DropdownMenuSeparator />
             {workspace ? (
               <>

@@ -5,7 +5,14 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { liveRooms, LiveRefresh, Viewers } from "@/components/shared/realtime";
 import { HeadingSkeleton, TableSkeleton } from "@/components/shared/skeletons";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { DocEditor, DocTree, NewDocButton } from "@/features/docs";
 import { getDoc, listDocs } from "@/features/docs/server";
 import { getWorkspaceAccess } from "@/server/authz";
@@ -43,13 +50,29 @@ async function Doc({ params, searchParams }: Props) {
       </aside>
       <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Breadcrumb
-            items={[
-              { label: "Docs", href: `/${slug}/docs` },
-              ...trail.map((t) => ({ label: t.title, href: `/${slug}/docs/${t.id}` })),
-              { label: doc.title },
-            ]}
-          />
+          <Breadcrumb>
+            <BreadcrumbList>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href={`/${slug}/docs` as Route}>Docs</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              {trail.map((t) => (
+                <span key={t.id} className="contents">
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link href={`/${slug}/docs/${t.id}` as Route}>{t.title}</Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                </span>
+              ))}
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>{doc.title}</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
           <div className="flex items-center gap-2">
             <Viewers room={room} />
             {canEdit ? (
@@ -77,7 +100,7 @@ async function Doc({ params, searchParams }: Props) {
                 <li key={c.id}>
                   <Link
                     href={`/${slug}/docs/${c.id}` as Route}
-                    className="block rounded-lg border p-3 text-sm font-medium hover:bg-surface-raised"
+                    className="block rounded-lg border p-3 text-sm font-medium hover:bg-accent"
                   >
                     {c.title}
                   </Link>

@@ -156,10 +156,7 @@ export function ApiReference({ spec }: { spec: OpenApiSpec }) {
           <Markdown className="max-w-3xl text-muted-foreground">{spec.info.description}</Markdown>
           <p className="text-sm">
             Base URL{" "}
-            <code className="rounded bg-surface-raised px-1.5 py-0.5 font-mono text-xs">
-              {base}
-            </code>{" "}
-            ·{" "}
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{base}</code> ·{" "}
             <a
               href="/api/v1/openapi.json"
               className="font-medium text-primary underline underline-offset-4"
@@ -174,7 +171,7 @@ export function ApiReference({ spec }: { spec: OpenApiSpec }) {
             Create a token in your workspace under Settings → API tokens. Tokens are per person and
             per workspace, can be read-only, can expire, and can be revoked at any time.
           </p>
-          <pre className="overflow-x-auto rounded-lg bg-surface-raised p-4 font-mono text-xs">{`curl ${base}/issues?q=assignee%20%3D%20currentUser() \\
+          <pre className="overflow-x-auto rounded-lg bg-muted p-4 font-mono text-xs">{`curl ${base}/issues?q=assignee%20%3D%20currentUser() \\
   -H "Authorization: Bearer tl_…"`}</pre>
         </section>
         {operations.map(({ path, method, op, pathParams }) => {
@@ -265,7 +262,7 @@ export function ApiReference({ spec }: { spec: OpenApiSpec }) {
             ))}
           </div>
           <Fields schema={{ $ref: "#/components/schemas/WebhookPayload" }} spec={spec} />
-          <pre className="overflow-x-auto rounded-lg bg-surface-raised p-4 font-mono text-xs">{`// Node.js: verify a delivery
+          <pre className="overflow-x-auto rounded-lg bg-muted p-4 font-mono text-xs">{`// Node.js: verify a delivery
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 function verify(rawBody, header, secret) {

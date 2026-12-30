@@ -4,7 +4,7 @@ import { PERMISSIONS, can, ROLE_LABELS, WORKSPACE_ROLES } from "@tracklane/core"
 import { CheckIcon, MinusIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";

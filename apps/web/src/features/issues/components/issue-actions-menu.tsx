@@ -3,7 +3,7 @@
 import { CopyIcon, LinkIcon, MoreHorizontalIcon, Trash2Icon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -64,7 +64,7 @@ export function IssueActionsMenu({
           {canDelete ? (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem destructive onSelect={() => setConfirming(true)}>
+              <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
                 <Trash2Icon aria-hidden="true" /> Delete
               </DropdownMenuItem>
             </>

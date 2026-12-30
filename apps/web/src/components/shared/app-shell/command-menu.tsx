@@ -15,7 +15,7 @@ import { useParams, usePathname, useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useTheme } from "next-themes";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import {
   CommandDialog,
   CommandEmpty,
@@ -220,10 +220,10 @@ export function CommandMenu() {
         }}
         title="Command menu"
         description="Search issues or run a command"
+
         className="sm:max-w-2xl"
       >
         <CommandInput
-          className="h-14 text-base"
           placeholder="Search issues or run a command…"
           value={query}
           onValueChange={setQuery}

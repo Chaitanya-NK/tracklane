@@ -54,7 +54,7 @@ export function ProfileHeader({
         {isSelf ? (
           <AvatarEditor name={profile.name} image={profile.image} />
         ) : (
-          <UserAvatar user={profile} className="size-24 shrink-0" />
+          <UserAvatar user={profile} className="size-24 shrink-0" fallbackClassName="text-2xl" />
         )}
         <div className="min-w-0 flex-1 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -256,7 +256,7 @@ export async function ProfileProjects({
         <li key={p.id}>
           <Link
             href={`/${slug}/projects/${p.key}` as Route}
-            className="flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-surface-raised/50"
+            className="flex items-center gap-3 rounded-xl border p-4 transition-colors hover:bg-muted/50"
           >
             <ProjectAvatar projectKey={p.key} />
             <span className="min-w-0 flex-1">

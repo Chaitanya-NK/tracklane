@@ -3,7 +3,7 @@
 import { ListChecksIcon, PlusIcon, XIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -73,7 +73,7 @@ export function ReleaseChecklist({
           {items.map((item) => (
             <li
               key={item.id}
-              className="group flex items-center gap-2 rounded-md px-1 py-1 hover:bg-surface-raised/50"
+              className="group flex items-center gap-2 rounded-md px-1 py-1 hover:bg-muted/50"
             >
               <Checkbox
                 id={`step-${item.id}`}

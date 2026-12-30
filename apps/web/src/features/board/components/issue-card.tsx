@@ -7,7 +7,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { type MouseEvent, type ReactNode, useEffect, useRef } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -82,7 +82,7 @@ export function IssueCard({
           className="flex items-center gap-2"
           aria-label={`${card.subtasks.done} of ${card.subtasks.total} subtasks done`}
         >
-          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-raised">
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
             <span
               className="block h-full rounded-full bg-status-done"
               style={{ width: `${(card.subtasks.done / card.subtasks.total) * 100}%` }}

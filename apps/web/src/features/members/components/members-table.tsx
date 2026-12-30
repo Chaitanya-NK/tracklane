@@ -11,7 +11,7 @@ import {
 } from "@tracklane/core";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -22,7 +22,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { Avatar } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -217,11 +217,12 @@ export function MembersTable({
                 <TableRow key={member.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <Avatar
-                        src={member.user.image}
-                        initials={initials(member.user.name || member.user.email)}
-                        className="size-8"
-                      />
+                      <Avatar className="size-8">
+                        {member.user.image ? <AvatarImage src={member.user.image} alt="" /> : null}
+                        <AvatarFallback>
+                          {initials(member.user.name || member.user.email)}
+                        </AvatarFallback>
+                      </Avatar>
                       <div className="min-w-0">
                         <p className="truncate font-medium">
                           <Link

@@ -4,7 +4,7 @@ import { formatDuration } from "@tracklane/core";
 import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
 import { decideTimesheetAction } from "../server/actions";

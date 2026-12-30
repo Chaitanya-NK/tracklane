@@ -20,7 +20,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useMemo, useOptimistic, useState, useTransition } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import {

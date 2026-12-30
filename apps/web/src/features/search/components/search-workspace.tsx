@@ -14,10 +14,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { ColumnsPicker } from "@/components/shared/columns-picker";
 import { EmptyState } from "@/components/shared/empty-state";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
-import { Pagination } from "@/components/ui/pagination";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useStoredState } from "@/hooks/use-stored-state";
@@ -140,6 +146,8 @@ export function SearchWorkspace({
         <div className="flex flex-wrap items-center gap-2">
           <ToggleGroup
             type="single"
+            variant="outline"
+            size="sm"
             value={showBasic ? "basic" : "tql"}
             onValueChange={(value) => value && setMode(value as "basic" | "tql")}
             aria-label="Query mode"
@@ -202,15 +210,16 @@ export function SearchWorkspace({
       </div>
 
       {!outcome.ok ? (
-        <Alert tone="danger" title="The query has an error">
-          <div className="space-y-2">
+        <Alert variant="destructive">
+          <AlertTitle>The query has an error</AlertTitle>
+          <AlertDescription className="space-y-2">
             <p>{outcome.error.message}</p>
             <TqlErrorPreview
               query={query}
               position={outcome.error.position}
               end={outcome.error.end}
             />
-          </div>
+          </AlertDescription>
         </Alert>
       ) : outcome.issues.length === 0 ? (
         <EmptyState
@@ -252,12 +261,33 @@ export function SearchWorkspace({
             }}
           />
           {outcome.total > outcome.pageSize ? (
-            <Pagination
-              className="mt-4"
-              page={outcome.page}
-              totalPages={Math.ceil(outcome.total / outcome.pageSize)}
-              onPageChange={(page) => run(query, page)}
-            />
+            <Pagination className="mt-4">
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious
+                    href="#"
+                    aria-disabled={outcome.page <= 1}
+                    className={outcome.page <= 1 ? "pointer-events-none opacity-50" : undefined}
+                    onClick={(e) => (e.preventDefault(), run(query, outcome.page - 1))}
+                  />
+                </PaginationItem>
+                <PaginationItem className="px-3 text-sm text-muted-foreground">
+                  Page {outcome.page} of {Math.ceil(outcome.total / outcome.pageSize)}
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    aria-disabled={outcome.page * outcome.pageSize >= outcome.total}
+                    className={
+                      outcome.page * outcome.pageSize >= outcome.total
+                        ? "pointer-events-none opacity-50"
+                        : undefined
+                    }
+                    onClick={(e) => (e.preventDefault(), run(query, outcome.page + 1))}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           ) : null}
         </div>
       )}

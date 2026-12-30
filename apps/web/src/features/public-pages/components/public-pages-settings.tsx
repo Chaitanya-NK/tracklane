@@ -2,7 +2,7 @@
 
 import { ExternalLinkIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Field,

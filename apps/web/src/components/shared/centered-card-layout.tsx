@@ -13,7 +13,7 @@ export function CenteredCardLayout({
   wide?: boolean;
 }) {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-surface-raised/40 p-6">
+    <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted/40 p-6">
       <Link href="/" prefetch={false} className="flex items-center gap-2 font-semibold">
         <BrandMark className="size-7" />
         {siteConfig.name}

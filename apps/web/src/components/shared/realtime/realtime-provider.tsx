@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import type { Route } from "next";
 import { createContext, use, useEffect, useRef, useState } from "react";
 import { io, type Socket } from "socket.io-client";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 
 const RealtimeContext = createContext<{ socket: Socket | null; userId: string }>({
   socket: null,

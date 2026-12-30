@@ -33,7 +33,7 @@ const FIELD_LABELS: Record<string, string> = {
 
 function Value({ children }: { children: string | null }) {
   return children ? (
-    <span className="rounded bg-surface-raised px-1 py-0.5 text-xs font-medium">{children}</span>
+    <span className="rounded bg-muted px-1 py-0.5 text-xs font-medium">{children}</span>
   ) : (
     <span className="text-muted-foreground italic">None</span>
   );
@@ -166,7 +166,7 @@ export function IssueActivity({
                 <span className="text-muted-foreground">· </span>
                 <TimeAgo date={entry.comment.createdAt} className="text-muted-foreground" />
               </p>
-              <div className="rounded-md border bg-surface-raised/30 px-3 py-2">
+              <div className="rounded-md border bg-muted/30 px-3 py-2">
                 <Markdown>{entry.comment.body}</Markdown>
               </div>
             </div>

@@ -2,7 +2,7 @@
 
 import { KeyRoundIcon } from "lucide-react";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -114,7 +114,7 @@ export function SocialButtons({
               ask your administrator to enable it.
             </DialogDescription>
           </DialogHeader>
-          <p className="rounded-md bg-surface-raised p-3 font-mono text-xs leading-relaxed">
+          <p className="rounded-md bg-muted p-3 font-mono text-xs leading-relaxed">
             {missing?.env}_CLIENT_ID=…
             <br />
             {missing?.env}_CLIENT_SECRET=…

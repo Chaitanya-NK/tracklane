@@ -3,11 +3,10 @@
 import { CameraIcon, CheckIcon, ChevronsUpDownIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
-import { useMemo, useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
-import { FileButton } from "@/components/ui/file";
 import {
   Command,
   CommandEmpty,
@@ -47,6 +46,7 @@ export interface EditableProfile {
 /** Photo with upload/remove controls, shown on your own profile. */
 export function AvatarEditor({ name, image }: { name: string; image: string | null }) {
   const router = useRouter();
+  const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const remove = useAction(removeAvatarAction, {
     onSuccess: () => toast.success("Photo removed"),
@@ -71,29 +71,32 @@ export function AvatarEditor({ name, image }: { name: string; image: string | nu
 
   return (
     <div className="relative shrink-0">
-      <UserAvatar user={{ name, image }} className="size-24" />
+      <UserAvatar user={{ name, image }} className="size-24" fallbackClassName="text-2xl" />
+      <input
+        ref={input}
+        type="file"
+        accept={AVATAR_TYPES.join(",")}
+        className="sr-only"
+        aria-label="Upload a profile photo"
+        tabIndex={-1}
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          e.target.value = "";
+          if (file) void upload(file);
+        }}
+      />
       <div className="absolute -right-1 -bottom-1 flex gap-1">
-        <FileButton
-          accept={AVATAR_TYPES.join(",")}
+        <Button
+          type="button"
+          size="icon"
+          variant="secondary"
+          className="size-8 rounded-full border shadow-sm"
+          aria-label={image ? "Change photo" : "Add photo"}
           disabled={uploading}
-          onFiles={([file]) => {
-            if (file) void upload(file);
-          }}
+          onClick={() => input.current?.click()}
         >
-          {({ open }) => (
-            <Button
-              type="button"
-              size="icon"
-              variant="secondary"
-              className="size-8 rounded-full border shadow-sm"
-              aria-label={image ? "Change photo" : "Add photo"}
-              disabled={uploading}
-              onClick={open}
-            >
-              {uploading ? <Spinner /> : <CameraIcon />}
-            </Button>
-          )}
-        </FileButton>
+          {uploading ? <Spinner /> : <CameraIcon />}
+        </Button>
         {image ? (
           <Button
             type="button"

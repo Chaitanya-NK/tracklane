@@ -3,6 +3,7 @@
 import { suggestProjectKey, type ProjectType } from "@tracklane/core";
 import {
   BriefcaseIcon,
+  CheckIcon,
   Code2Icon,
   HeadsetIcon,
   KanbanSquareIcon,
@@ -16,8 +17,9 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
   FieldContent,
@@ -30,14 +32,13 @@ import {
   FieldTitle,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Chip, ChipGroup } from "@/components/ui/chip";
-import { RadioCard, RadioGroup } from "@/components/ui/radio-group";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
-import { Stepper } from "@/components/ui/stepper";
 import { Textarea } from "@/components/ui/textarea";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { inviteMembersAction } from "@/features/members/server/actions";
 import { createProjectAction } from "@/features/projects/server/actions";
+import { cn } from "@/lib/utils";
 import { TEAM_SIZES, USE_CASES } from "../model";
 import { setWorkspaceProfileAction } from "../server/actions";
 
@@ -115,7 +116,43 @@ export function OnboardingWizard({
 
   return (
     <div className="space-y-8">
-      <Stepper steps={[...STEPS]} current={step} />
+      <ol className="flex items-start" aria-label="Setup progress">
+        {STEPS.map((label, i) => (
+          <li key={label} className="flex flex-1 flex-col gap-2 last:flex-none">
+            <div className="flex items-center">
+              <span
+                className={cn(
+                  "flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-semibold transition-colors",
+                  i < step && "border-primary bg-primary text-primary-foreground",
+                  i === step && "border-primary text-primary ring-4 ring-primary/15",
+                  i > step && "text-muted-foreground",
+                )}
+                aria-hidden="true"
+              >
+                {i < step ? <CheckIcon className="size-4" /> : i + 1}
+              </span>
+              {i < STEPS.length - 1 ? (
+                <span
+                  className={cn(
+                    "mx-3 h-0.5 flex-1 rounded-full",
+                    i < step ? "bg-primary" : "bg-border",
+                  )}
+                  aria-hidden="true"
+                />
+              ) : null}
+            </div>
+            <span
+              className={cn(
+                "text-xs whitespace-nowrap",
+                i === step ? "font-medium" : "text-muted-foreground",
+              )}
+              aria-current={i === step ? "step" : undefined}
+            >
+              {label}
+            </span>
+          </li>
+        ))}
+      </ol>
 
       {step === 0 ? (
         <form
@@ -127,18 +164,19 @@ export function OnboardingWizard({
         >
           <FieldSet>
             <FieldLegend>How big is your team?</FieldLegend>
-            <ChipGroup
-              aria-label="Team size"
-              value={teamSize ? [teamSize] : []}
-              onValueChange={(v) => setTeamSize(v[0] ?? "")}
-              className="flex flex-wrap gap-2"
+            <ToggleGroup
+              type="single"
+              variant="outline"
+              value={teamSize}
+              onValueChange={setTeamSize}
+              className="flex-wrap"
             >
               {TEAM_SIZES.map((s) => (
-                <Chip key={s} value={s}>
+                <ToggleGroupItem key={s} value={s} aria-label={`Team size ${s}`}>
                   {s}
-                </Chip>
+                </ToggleGroupItem>
               ))}
-            </ChipGroup>
+            </ToggleGroup>
           </FieldSet>
           <FieldSet>
             <FieldLegend>What will you use {workspaceName} for?</FieldLegend>
@@ -151,11 +189,10 @@ export function OnboardingWizard({
                   icon: SparklesIcon,
                   description: "",
                 };
-                const checked = useCases.includes(u.id);
                 return (
                   <FieldLabel key={u.id} htmlFor={`use-case-${u.id}`}>
                     <Field orientation="horizontal">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-soft-foreground">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <Icon className="size-[18px]" aria-hidden="true" />
                       </span>
                       <FieldContent>
@@ -164,10 +201,10 @@ export function OnboardingWizard({
                       </FieldContent>
                       <Checkbox
                         id={`use-case-${u.id}`}
-                        checked={checked}
+                        checked={useCases.includes(u.id)}
                         onCheckedChange={(on) =>
                           setUseCases((list) =>
-                            on ? [...list, u.id] : list.filter((id) => id !== u.id),
+                            on === true ? [...list, u.id] : list.filter((id) => id !== u.id),
                           )
                         }
                       />
@@ -178,7 +215,9 @@ export function OnboardingWizard({
             </div>
           </FieldSet>
           {profile.result.serverError ? (
-            <Alert tone="danger">{errorText(profile.result.serverError)}</Alert>
+            <Alert variant="destructive">
+              <AlertDescription>{errorText(profile.result.serverError)}</AlertDescription>
+            </Alert>
           ) : null}
           <div className="flex justify-end gap-2">
             <Button type="button" variant="ghost" onClick={() => setStep(1)}>
@@ -222,7 +261,9 @@ export function OnboardingWizard({
             )}
           </Field>
           {invite.result.serverError ? (
-            <Alert tone="danger">{errorText(invite.result.serverError)}</Alert>
+            <Alert variant="destructive">
+              <AlertDescription>{errorText(invite.result.serverError)}</AlertDescription>
+            </Alert>
           ) : null}
           <div className="flex justify-between gap-2">
             <Button type="button" variant="ghost" onClick={() => setStep(0)}>
@@ -300,22 +341,27 @@ export function OnboardingWizard({
                 className="grid gap-3 sm:grid-cols-2"
               >
                 {(Object.keys(TEMPLATES) as ProjectType[]).map((t) => {
-                  const { title, description, icon: Icon } = TEMPLATES[t];
+                  const Icon = TEMPLATES[t].icon;
                   return (
-                    <RadioCard
-                      key={t}
-                      value={t}
-                      title={title}
-                      description={description}
-                      aside={<Icon className="size-5 text-muted-foreground" aria-hidden="true" />}
-                    />
+                    <FieldLabel key={t} htmlFor={`onboarding-type-${t}`}>
+                      <Field orientation="horizontal">
+                        <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                        <FieldContent>
+                          <FieldTitle>{TEMPLATES[t].title}</FieldTitle>
+                          <FieldDescription>{TEMPLATES[t].description}</FieldDescription>
+                        </FieldContent>
+                        <RadioGroupItem value={t} id={`onboarding-type-${t}`} />
+                      </Field>
+                    </FieldLabel>
                   );
                 })}
               </RadioGroup>
             </FieldSet>
           </FieldGroup>
           {project.result.serverError ? (
-            <Alert tone="danger">{errorText(project.result.serverError)}</Alert>
+            <Alert variant="destructive">
+              <AlertDescription>{errorText(project.result.serverError)}</AlertDescription>
+            </Alert>
           ) : null}
           <div className="flex justify-between gap-2">
             <Button type="button" variant="ghost" onClick={() => setStep(1)}>

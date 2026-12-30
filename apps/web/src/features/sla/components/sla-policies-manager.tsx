@@ -4,7 +4,7 @@ import { formatElapsed, parseDuration, type TqlCatalog } from "@tracklane/core";
 import { MoreHorizontalIcon, PlusIcon, TimerIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
@@ -138,7 +138,7 @@ export function SlaPoliciesManager({
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onSelect={() => setEditing(p)}>Edit</DropdownMenuItem>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem destructive onSelect={() => setDeleting(p)}>
+                          <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(p)}>
                             Delete
                           </DropdownMenuItem>
                         </DropdownMenuContent>
@@ -248,6 +248,7 @@ function SlaDialog({
               <FieldLabel>Measure</FieldLabel>
               <ToggleGroup
                 type="single"
+                variant="outline"
                 value={metric}
                 onValueChange={(v) => v && setMetric(v as typeof metric)}
                 className="w-full"

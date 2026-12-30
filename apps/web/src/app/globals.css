@@ -1,16 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@kineticui/core/styles.css";
-@import "@kineticui/core/shadcn-compat.css";
 
-/* Kinetic UI components ship as compiled JS; let Tailwind see their class names. */
-@source "../../node_modules/@kineticui";
+@custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens come from Kinetic UI (--kn-*). Light/dark is the class next-themes puts on <html>;
- * the brand colour (data-accent) and control density (data-kn-density) are set in the root layout.
- * shadcn-compat.css keeps names such as text-muted-foreground, bg-primary and bg-popover working.
- * accent and muted mean something else in Kinetic: use bg-surface-raised for a subtle background.
+ * Design tokens: shadcn/ui's variables in the colours of Kinetic UI's "Ocean" theme (airy light
+ * with deep teal). Dark mode is a matching deep-teal palette of our own; Ocean is light-only.
+ * Every component reads these variables, so retheming the app is a change in this file only.
  */
 :root {
   /* Data viz: validated categorical order (light). Assign in order, never cycle. */
@@ -20,6 +16,40 @@
   --viz-4: #eda100;
   --viz-5: #e87ba4;
   --viz-reference: #8a8984;
+  --radius: 0.75rem;
+  --background: #f3f8fb;
+  --foreground: #0f2530;
+  --card: #fcfdfe;
+  --card-foreground: #0f2530;
+  --popover: #fefeff;
+  --popover-foreground: #0f2530;
+  --primary: #0e7490;
+  --primary-foreground: #ffffff;
+  --secondary: #ebf1f4;
+  --secondary-foreground: #0f2530;
+  --muted: #ebf1f4;
+  /* Muted text is 5.4:1 on --muted and 5.8:1 on the page: WCAG AA for small text. */
+  --muted-foreground: #53646d;
+  --accent: #e1ecf0;
+  --accent-foreground: #0f2530;
+  --destructive: #b91c1c;
+  --border: #dce3e7;
+  --input: #ccd4d8;
+  --ring: #0e7490;
+  --chart-1: #0e7490;
+  --chart-2: #3b4fe0;
+  --chart-3: #b45309;
+  --chart-4: #047857;
+  --chart-5: #b91c1c;
+  --sidebar: #fcfdfe;
+  --sidebar-foreground: #0f2530;
+  --sidebar-primary: #0e7490;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d3e6ec;
+  --sidebar-accent-foreground: #0e5c73;
+  --sidebar-border: #dce3e7;
+  --sidebar-ring: #0e7490;
+
   /* Tracklane domain colors (status categories, issue types) */
   /* 700-800 shades: status text sits on a 12% tint of itself and must reach 4.5:1 at 11px. */
   --status-todo: oklch(0.51 0.016 285.938);
@@ -41,12 +71,77 @@
   --viz-4: #c98500;
   --viz-5: #d55181;
   --viz-reference: #8f8e88;
+  --background: #061419;
+  --foreground: #e2eef2;
+  --card: #0b1d24;
+  --card-foreground: #e2eef2;
+  --popover: #0e222a;
+  --popover-foreground: #e2eef2;
+  --primary: #2bb3cf;
+  --primary-foreground: #04141a;
+  --secondary: #13303a;
+  --secondary-foreground: #e2eef2;
+  --muted: #13303a;
+  --muted-foreground: #8fa6af;
+  --accent: #163640;
+  --accent-foreground: #e2eef2;
+  --destructive: #f87171;
+  --border: rgb(226 238 242 / 10%);
+  --input: rgb(226 238 242 / 16%);
+  --ring: #2bb3cf;
+  --chart-1: #2bb3cf;
+  --chart-2: #8c9bff;
+  --chart-3: #f0a35e;
+  --chart-4: #4fd1a5;
+  --chart-5: #f87171;
+  --sidebar: #09191f;
+  --sidebar-foreground: #e2eef2;
+  --sidebar-primary: #2bb3cf;
+  --sidebar-primary-foreground: #04141a;
+  --sidebar-accent: #12323c;
+  --sidebar-accent-foreground: #bfeaf5;
+  --sidebar-border: rgb(226 238 242 / 10%);
+  --sidebar-ring: #2bb3cf;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-geist-sans);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
   --color-status-todo: var(--status-todo);
   --color-status-in-progress: var(--status-in-progress);
   --color-status-review: var(--status-review);
@@ -59,14 +154,8 @@
 }
 
 @layer base {
-  /* shadcn sized icons inside its components; Kinetic leaves Lucide's 24px default. Any size class wins. */
-  svg.lucide:not([class*="size-"]) {
-    width: 1rem;
-    height: 1rem;
-    flex-shrink: 0;
-  }
   * {
-    @apply border-border outline-ring;
+    @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -83,33 +172,4 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/*
- * Light theme adjustments to Kinetic UI 0.9.0, which uses white (surface-overlay) both for
- * panels' highlights and for page surfaces, so hover/selected/active states vanish on white.
- * Unlayered on purpose: these must win over Tailwind's utilities.
- */
-.light {
-  /* Hover, selected and open states: a visible light gray. */
-  --kn-surface-overlay: #ececee;
-}
-/* Floating panels are white in light mode, so their highlighted rows stand out. */
-.light
-  :is(
-    [role="menu"],
-    [role="listbox"],
-    [role="dialog"],
-    [role="alertdialog"],
-    [data-radix-popper-content-wrapper] > [data-side]
-  ) {
-  background-color: #ffffff;
-}
-/* The page you're on, in the sidebar: the brand tint, in both themes. */
-[data-slot="sidebar-menu-button"][data-active] {
-  background-color: var(--kn-accent-soft);
-  color: var(--kn-accent-soft-foreground);
-}
-[data-slot="sidebar-menu-button"][data-active] > svg {
-  color: var(--kn-accent-soft-foreground);
 }

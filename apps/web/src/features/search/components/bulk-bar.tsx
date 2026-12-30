@@ -4,7 +4,7 @@ import { PRIORITIES, PRIORITY_LABELS, type Priority } from "@tracklane/core";
 import { ChevronDownIcon, TagIcon, Trash2Icon, XIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";

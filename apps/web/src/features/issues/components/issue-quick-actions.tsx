@@ -4,7 +4,7 @@ import { allowedTargets } from "@tracklane/core";
 import { ArrowRightIcon, ChevronDownIcon, FlagIcon, LinkIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import {

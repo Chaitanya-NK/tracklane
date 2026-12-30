@@ -3,7 +3,7 @@
 import { MoreHorizontalIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -73,7 +73,7 @@ export function WhiteboardTitle({
           <DropdownMenuContent align="start">
             <DropdownMenuItem onSelect={() => setEditing(true)}>Rename</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem destructive onSelect={() => setDeleting(true)}>
+            <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
               Delete
             </DropdownMenuItem>
           </DropdownMenuContent>

@@ -34,7 +34,7 @@ interface DatePickerProps {
   danger?: boolean;
 }
 
-/** Kinetic UI's Calendar in a Popover, opened by a Button, with a clear action. */
+/** shadcn date picker: a Button opening a Calendar in a Popover, with a clear action. */
 export function DatePicker({
   value,
   onChange,
@@ -67,19 +67,19 @@ export function DatePicker({
           {selected ? format(selected, "d MMM yyyy") : placeholder}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-3" align="start">
+      <PopoverContent className="w-auto p-0" align="start">
         <Calendar
           mode="single"
           selected={selected}
           defaultMonth={selected}
-          weekStartsOn={1}
+          captionLayout="dropdown"
           onSelect={(date) => {
-            onChange(toDateValue(date));
+            onChange(date ? toDateValue(date) : null);
             setOpen(false);
           }}
         />
         {selected ? (
-          <div className="mt-2 border-t pt-2">
+          <div className="border-t p-2">
             <Button
               type="button"
               variant="ghost"

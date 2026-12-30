@@ -11,10 +11,10 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect, useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { DatePicker } from "@/components/shared/date-picker";
 import { MarkdownEditor } from "@/components/shared/markdown-editor";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -25,9 +25,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FileDropzone, FileItem } from "@/components/ui/file";
 import { Input } from "@/components/ui/input";
-import { Field, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import {
   Select,
   SelectContent,
@@ -249,11 +248,15 @@ function CreateIssueForm({
   return (
     <>
       {noProjects ? (
-        <Alert>Create a project first — issues live inside projects.</Alert>
+        <Alert>
+          <AlertDescription>Create a project first — issues live inside projects.</AlertDescription>
+        </Alert>
       ) : (
         <form onSubmit={submit} className="space-y-4" noValidate>
           {create.result.serverError ? (
-            <Alert tone="danger">{create.result.serverError.message}</Alert>
+            <Alert variant="destructive">
+              <AlertDescription>{create.result.serverError.message}</AlertDescription>
+            </Alert>
           ) : null}
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -297,7 +300,11 @@ function CreateIssueForm({
               <Skeleton className="h-32 w-full" />
             </div>
           ) : !options.canCreate ? (
-            <Alert>Your role can view issues in this project but not create them.</Alert>
+            <Alert>
+              <AlertDescription>
+                Your role can view issues in this project but not create them.
+              </AlertDescription>
+            </Alert>
           ) : (
             <>
               <Field data-invalid={Boolean(titleError) || undefined}>
@@ -326,23 +333,33 @@ function CreateIssueForm({
               </Field>
 
               <Field>
-                <FieldTitle>Attachments</FieldTitle>
-                <FileDropzone
+                <FieldLabel htmlFor="ci-files">Attachments</FieldLabel>
+                <Input
+                  id="ci-files"
+                  type="file"
                   multiple
-                  onFiles={(picked) => setFiles((f) => [...f, ...picked].slice(0, 10))}
-                  title="Drop files here, or click to choose"
-                  hint="Up to 10 files. They upload when you create the issue."
-                  className="py-5"
+                  onChange={(e) => {
+                    const picked = Array.from(e.target.files ?? []);
+                    setFiles((f) => [...f, ...picked].slice(0, 10));
+                    e.target.value = "";
+                  }}
                 />
                 {files.length ? (
-                  <ul className="grid gap-1.5">
+                  <ul className="flex flex-wrap gap-1.5">
                     {files.map((file, i) => (
-                      <li key={`${file.name}-${i}`}>
-                        <FileItem
-                          name={file.name}
-                          size={file.size}
-                          onRemove={() => setFiles((f) => f.filter((_, j) => j !== i))}
-                        />
+                      <li
+                        key={`${file.name}-${i}`}
+                        className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs"
+                      >
+                        {file.name}
+                        <button
+                          type="button"
+                          className="text-muted-foreground hover:text-foreground"
+                          aria-label={`Remove ${file.name}`}
+                          onClick={() => setFiles((f) => f.filter((_, j) => j !== i))}
+                        >
+                          ×
+                        </button>
                       </li>
                     ))}
                   </ul>

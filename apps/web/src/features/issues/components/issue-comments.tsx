@@ -4,7 +4,7 @@ import { SmilePlusIcon } from "lucide-react";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect, useState } from "react";
 import { TimeAgo } from "@/components/shared/time-ago";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Markdown } from "@/components/shared/markdown";
 import { MarkdownEditor, type MentionUser } from "@/components/shared/markdown-editor";
@@ -55,7 +55,7 @@ function Reactions({ comment, canReact }: { comment: CommentItem; canReact: bool
                 "inline-flex h-6 items-center gap-1 rounded-full border px-2 text-xs tabular-nums transition-colors",
                 r.mine
                   ? "border-blue-300 bg-blue-50 text-blue-900 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-100"
-                  : "bg-background hover:bg-surface-raised",
+                  : "bg-background hover:bg-muted",
               )}
             >
               <span aria-hidden="true">{r.emoji}</span>

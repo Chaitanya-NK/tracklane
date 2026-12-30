@@ -1,7 +1,16 @@
 import "server-only";
 import { can, canApprove, formatIssueKey, ROLE_RANK } from "@tracklane/core";
+import type { Route } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumb } from "@/components/ui/breadcrumb";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FieldSeparator } from "@/components/ui/field";
@@ -131,45 +140,55 @@ export async function IssueView({
         <div className="min-w-0 space-y-8">
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-sm">
-              <Breadcrumb
-                items={[
-                  { label: "Projects", href: `/${slug}/projects` },
-                  {
-                    label: (
-                      <>
-                        <ProjectAvatar projectKey={issue.project.key} className="size-4" />
-                        {issue.project.name}
-                      </>
-                    ),
-                    href: `/${slug}/projects/${issue.project.key}`,
-                  },
-                  ...(issue.parent
-                    ? [
-                        {
-                          label: (
-                            <>
-                              <IssueTypeIcon type={issue.parent.type} tooltip={false} />
-                              {issue.project.key}-{issue.parent.number}
-                            </>
-                          ),
-                          href: `/${slug}/issues/${issue.project.key}-${issue.parent.number}`,
-                        },
-                      ]
-                    : []),
-                  {
-                    label: (
-                      <>
-                        <IssueTypeIcon
-                          type={issue.type}
-                          custom={issue.customType}
-                          tooltip={false}
+              <Breadcrumb className="min-w-0">
+                <BreadcrumbList>
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link href={`/${slug}/projects` as Route}>Projects</Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbLink asChild>
+                      <Link
+                        href={`/${slug}/projects/${issue.project.key}` as Route}
+                        className="flex items-center gap-1.5"
+                      >
+                        <ProjectAvatar
+                          projectKey={issue.project.key}
+                          className="size-4 text-[6px]"
                         />
-                        {key}
-                      </>
-                    ),
-                  },
-                ]}
-              />
+                        {issue.project.name}
+                      </Link>
+                    </BreadcrumbLink>
+                  </BreadcrumbItem>
+                  {issue.parent ? (
+                    <>
+                      <BreadcrumbSeparator />
+                      <BreadcrumbItem>
+                        <BreadcrumbLink asChild>
+                          <Link
+                            href={
+                              `/${slug}/issues/${issue.project.key}-${issue.parent.number}` as Route
+                            }
+                            className="flex items-center gap-1.5"
+                          >
+                            <IssueTypeIcon type={issue.parent.type} tooltip={false} />
+                            {issue.project.key}-{issue.parent.number}
+                          </Link>
+                        </BreadcrumbLink>
+                      </BreadcrumbItem>
+                    </>
+                  ) : null}
+                  <BreadcrumbSeparator />
+                  <BreadcrumbItem>
+                    <BreadcrumbPage className="flex items-center gap-1.5">
+                      <IssueTypeIcon type={issue.type} custom={issue.customType} tooltip={false} />
+                      {key}
+                    </BreadcrumbPage>
+                  </BreadcrumbItem>
+                </BreadcrumbList>
+              </Breadcrumb>
               <div className="ml-auto flex items-center gap-1">
                 <LiveRefresh rooms={[liveRooms.issue(issue.workspaceId, issue.id)]} />
                 <Viewers room={liveRooms.issue(issue.workspaceId, issue.id)} />

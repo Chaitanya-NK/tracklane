@@ -4,12 +4,12 @@ import { HistoryIcon, MoreHorizontalIcon, PencilIcon, ShapesIcon, Trash2Icon } f
 import { usePathname, useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Markdown } from "@/components/shared/markdown";
 import { TimeAgo } from "@/components/shared/time-ago";
 import { UserAvatar } from "@/components/shared/user-avatar";
-import { Alert } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -164,13 +164,14 @@ export function DocEditor({
             </Button>
           </div>
           {conflict ? (
-            <Alert tone="danger" title={conflict}>
-              <div className="flex flex-wrap items-center gap-2">
+            <Alert variant="destructive">
+              <AlertTitle>{conflict}</AlertTitle>
+              <AlertDescription className="flex flex-wrap items-center gap-2">
                 Copy your changes, then cancel to see theirs, or save over them.
                 <Button size="sm" variant="outline" onClick={() => submit(true)}>
                   Save over their version
                 </Button>
-              </div>
+              </AlertDescription>
             </Alert>
           ) : null}
           <Tabs defaultValue="write" className="lg:hidden">
@@ -228,7 +229,7 @@ export function DocEditor({
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem destructive onSelect={() => setDeleting(true)}>
+                    <DropdownMenuItem variant="destructive" onSelect={() => setDeleting(true)}>
                       <Trash2Icon />
                       Delete page
                     </DropdownMenuItem>
@@ -344,8 +345,8 @@ function History({
                     load.execute({ slug, docId: doc.id, version: v.version });
                   }}
                   className={cn(
-                    "w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-surface-raised",
-                    selected === v.version && "bg-surface-raised",
+                    "w-full rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent",
+                    selected === v.version && "bg-accent",
                   )}
                 >
                   <span className="font-medium">Version {v.version}</span>

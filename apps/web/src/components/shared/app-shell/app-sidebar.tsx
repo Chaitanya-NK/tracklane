@@ -26,7 +26,7 @@ export function AppSidebar({ params }: { params: Promise<{ workspace: string }> 
         </Suspense>
         <SidebarMenu>
           <SidebarMenuItem className="flex gap-1.5">
-            <Suspense fallback={<SidebarMenuSkeleton showIcon />}>
+            <Suspense fallback={<SidebarMenuSkeleton showIcon width="80%" />}>
               <CommandMenu />
             </Suspense>
           </SidebarMenuItem>
@@ -41,7 +41,7 @@ export function AppSidebar({ params }: { params: Promise<{ workspace: string }> 
           fallback={
             <SidebarGroup>
               {Array.from({ length: 7 }, (_, i) => (
-                <SidebarMenuSkeleton key={i} showIcon />
+                <SidebarMenuSkeleton key={i} showIcon width={`${55 + ((i * 13) % 35)}%`} />
               ))}
             </SidebarGroup>
           }

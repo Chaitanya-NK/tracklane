@@ -6,7 +6,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useAction } from "next-safe-action/hooks";
 import { useState } from "react";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -81,7 +81,7 @@ function Cell({
       }}
       className={cn(
         "mx-auto h-8 w-16 text-center font-mono tabular-nums",
-        !value && "bg-surface-raised/40 text-muted-foreground",
+        !value && "bg-muted/40 text-muted-foreground",
       )}
     />
   );
@@ -169,7 +169,7 @@ export function TimesheetEditor({
       </div>
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full min-w-[56rem] text-sm">
-          <thead className="bg-surface-raised/50 text-xs text-muted-foreground">
+          <thead className="bg-muted/50 text-xs text-muted-foreground">
             <tr>
               <th className="px-4 py-2 text-left font-medium">Issue</th>
               {days.map((d, i) => (
@@ -260,7 +260,7 @@ export function TimesheetEditor({
               </tr>
             ) : null}
           </tbody>
-          <tfoot className="border-t bg-surface-raised/40 font-semibold">
+          <tfoot className="border-t bg-muted/40 font-semibold">
             <tr>
               <td className="px-4 py-2">Daily total</td>
               {totals.map((m, i) => (

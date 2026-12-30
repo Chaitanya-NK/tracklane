@@ -80,7 +80,7 @@ export function ApiUsagePanel({ usage }: { usage: ApiUsage }) {
                     <span
                       className={cn(
                         "w-14 rounded px-1 py-0.5 text-center font-mono font-semibold",
-                        METHOD_TONE[r.method] ?? "bg-surface-raised",
+                        METHOD_TONE[r.method] ?? "bg-muted",
                       )}
                     >
                       {r.method}
