@@ -45,9 +45,13 @@ RUN pnpm --filter @tracklane/db exec prisma generate \
 # ── Dependencies for the target processor ───────────────────────────────────────────────
 FROM base AS runtime
 COPY . .
-# Dependencies stay owned by root: the app only reads them.
+# Dependencies stay owned by root: the app only reads them. The package managers aren't
+# needed to run, and npm's bundled packages carry their own advisories, so they go.
 RUN --mount=type=cache,id=pnpm-store-target,target=/pnpm/store \
-    CI=true pnpm install --frozen-lockfile
+    CI=true pnpm install --frozen-lockfile \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+      /usr/local/bin/pnpm /usr/local/bin/pnpx /pnpm /root/.cache
 # The generated Prisma client is plain TypeScript/WASM and the .next output is JavaScript,
 # so both carry over from the build machine.
 COPY --from=build --chown=node:node /app/packages/db/src/generated /app/packages/db/src/generated
