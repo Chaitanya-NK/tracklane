@@ -1,9 +1,13 @@
 # syntax=docker/dockerfile:1.7
-# One image for every Tracklane process; docker-compose picks the command:
+# One image for every Tracklane process; Compose picks the command:
 #   web       apps/web       next start
 #   realtime  apps/realtime  tsx src/index.ts
 #   worker    apps/worker    tsx src/index.ts
 #   migrate   packages/db    prisma migrate deploy
+#
+# It builds for another processor without emulating the slow part: Next.js compiles on the
+# machine that builds (BUILDPLATFORM), and only the dependency install runs for the target
+# (e.g. linux/arm64 for a Graviton server), because some packages ship native code.
 #
 # NEXT_PUBLIC_* values are compiled into the browser bundle, so they are build arguments:
 # rebuild the image after changing them.
@@ -18,7 +22,8 @@ RUN apt-get update \
  && corepack enable
 WORKDIR /app
 
-FROM base AS build
+# ── Compile the web app on the build machine ────────────────────────────────────────────
+FROM --platform=$BUILDPLATFORM base AS build
 COPY . .
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     CI=true pnpm install --frozen-lockfile
@@ -37,9 +42,22 @@ ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL \
 RUN pnpm --filter @tracklane/db exec prisma generate \
  && cd apps/web && node_modules/.bin/next build
 
+# ── Dependencies for the target processor ───────────────────────────────────────────────
 FROM base AS runtime
-ENV NODE_ENV=production
-COPY --from=build --chown=node:node /app /app
+COPY . .
+# Dependencies stay owned by root: the app only reads them.
+RUN --mount=type=cache,id=pnpm-store-target,target=/pnpm/store \
+    CI=true pnpm install --frozen-lockfile
+# The generated Prisma client is plain TypeScript/WASM and the .next output is JavaScript,
+# so both carry over from the build machine.
+COPY --from=build --chown=node:node /app/packages/db/src/generated /app/packages/db/src/generated
+COPY --from=build --chown=node:node /app/apps/web/.next /app/apps/web/.next
+
+ARG VERSION=dev
+ENV NODE_ENV=production \
+    APP_VERSION=$VERSION
+LABEL org.opencontainers.image.source="https://github.com/Chaitanya-NK/tracklane" \
+      org.opencontainers.image.version=$VERSION
 # Attachment and avatar storage (mount a volume here).
 RUN mkdir -p /app/.data/uploads && chown -R node:node /app/.data
 USER node
