@@ -1,108 +1,33 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { ChevronRight, MoreHorizontal } from "lucide-react"
-import { Slot } from "radix-ui"
+"use client";
 
-function Breadcrumb({ ...props }: React.ComponentProps<"nav">) {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
+// Kinetic UI's Breadcrumb with Next.js links. See docs/ARCHITECTURE.md (UI).
+import { Breadcrumb as KineticBreadcrumb } from "@kineticui/ui";
+import type { Route } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+export interface Crumb {
+  /** Text, or text with an icon. */
+  label: ReactNode;
+  /** Leave out for the current page (the last crumb) or a step that isn't a link. */
+  href?: string;
 }
 
-function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
+/**
+ * The trail to the current page; the last crumb is the page itself. Server components can use
+ * it too: Kinetic's link renderer (a function) stays on this side.
+ */
+export function Breadcrumb({ items, className }: { items: Crumb[]; className?: string }) {
   return (
-    <ol
-      data-slot="breadcrumb-list"
-      className={cn(
-        "flex flex-wrap items-center gap-1.5 text-sm break-words text-muted-foreground sm:gap-2.5",
-        className
+    <KineticBreadcrumb
+      items={items}
+      className={cn("min-w-0 [&_li]:min-w-0 [&_li>*]:inline-flex [&_li>*]:items-center [&_li>*]:gap-1.5", className)}
+      renderLink={(item, linkClass) => (
+        <Link href={item.href as Route} className={linkClass}>
+          {item.label}
+        </Link>
       )}
-      {...props}
     />
-  )
-}
-
-function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
-  return (
-    <li
-      data-slot="breadcrumb-item"
-      className={cn("inline-flex items-center gap-1.5", className)}
-      {...props}
-    />
-  )
-}
-
-function BreadcrumbLink({
-  asChild,
-  className,
-  ...props
-}: React.ComponentProps<"a"> & {
-  asChild?: boolean
-}) {
-  const Comp = asChild ? Slot.Root : "a"
-
-  return (
-    <Comp
-      data-slot="breadcrumb-link"
-      className={cn("transition-colors hover:text-foreground", className)}
-      {...props}
-    />
-  )
-}
-
-function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="breadcrumb-page"
-      role="link"
-      aria-disabled="true"
-      aria-current="page"
-      className={cn("font-normal text-foreground", className)}
-      {...props}
-    />
-  )
-}
-
-function BreadcrumbSeparator({
-  children,
-  className,
-  ...props
-}: React.ComponentProps<"li">) {
-  return (
-    <li
-      data-slot="breadcrumb-separator"
-      role="presentation"
-      aria-hidden="true"
-      className={cn("[&>svg]:size-3.5", className)}
-      {...props}
-    >
-      {children ?? <ChevronRight />}
-    </li>
-  )
-}
-
-function BreadcrumbEllipsis({
-  className,
-  ...props
-}: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      aria-hidden="true"
-      className={cn("flex size-9 items-center justify-center", className)}
-      {...props}
-    >
-      <MoreHorizontal className="size-4" />
-      <span className="sr-only">More</span>
-    </span>
-  )
-}
-
-export {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-  BreadcrumbEllipsis,
+  );
 }

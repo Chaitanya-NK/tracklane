@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar } from "@/components/ui/avatar";
 import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -7,21 +7,9 @@ export interface AvatarUser {
   image?: string | null;
 }
 
-export function UserAvatar({
-  user,
-  className,
-  fallbackClassName,
-}: {
-  user: AvatarUser;
-  className?: string;
-  fallbackClassName?: string;
-}) {
+/** A person's photo, or their initials. Size it with a class, such as size-8. */
+export function UserAvatar({ user, className }: { user: AvatarUser; className?: string }) {
   return (
-    <Avatar className={cn("size-6", className)}>
-      {user.image ? <AvatarImage src={user.image} alt="" /> : null}
-      <AvatarFallback className={cn("text-[10px]", fallbackClassName)}>
-        {initials(user.name)}
-      </AvatarFallback>
-    </Avatar>
+    <Avatar src={user.image} initials={initials(user.name)} className={cn("size-6", className)} />
   );
 }

@@ -84,3 +84,32 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Light theme adjustments to Kinetic UI 0.9.0, which uses white (surface-overlay) both for
+ * panels' highlights and for page surfaces, so hover/selected/active states vanish on white.
+ * Unlayered on purpose: these must win over Tailwind's utilities.
+ */
+.light {
+  /* Hover, selected and open states: a visible light gray. */
+  --kn-surface-overlay: #ececee;
+}
+/* Floating panels are white in light mode, so their highlighted rows stand out. */
+.light
+  :is(
+    [role="menu"],
+    [role="listbox"],
+    [role="dialog"],
+    [role="alertdialog"],
+    [data-radix-popper-content-wrapper] > [data-side]
+  ) {
+  background-color: #ffffff;
+}
+/* The page you're on, in the sidebar: the brand tint, in both themes. */
+[data-slot="sidebar-menu-button"][data-active] {
+  background-color: var(--kn-accent-soft);
+  color: var(--kn-accent-soft-foreground);
+}
+[data-slot="sidebar-menu-button"][data-active] > svg {
+  color: var(--kn-accent-soft-foreground);
+}

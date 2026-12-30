@@ -16,8 +16,10 @@ async function Setup({ params }: { params: PageProps<"/onboarding/[workspace]">[
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">Set up {workspace.name}</CardTitle>
-        <CardDescription>Three quick steps. You can skip any of them.</CardDescription>
+        <CardTitle className="text-2xl">Set up {workspace.name}</CardTitle>
+        <CardDescription>
+          Three quick steps to tailor Tracklane to your team. You can skip any of them.
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <OnboardingWizard
@@ -33,7 +35,7 @@ async function Setup({ params }: { params: PageProps<"/onboarding/[workspace]">[
 
 export default function SetupPage({ params }: PageProps<"/onboarding/[workspace]">) {
   return (
-    <CenteredCardLayout>
+    <CenteredCardLayout wide>
       <Suspense fallback={<Skeleton className="h-96 w-full rounded-xl" />}>
         <Setup params={params} />
       </Suspense>

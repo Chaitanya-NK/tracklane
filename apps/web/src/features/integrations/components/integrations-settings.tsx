@@ -27,6 +27,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field";
+import { FileInput } from "@/components/ui/file";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -318,11 +319,12 @@ function CsvImportCard({
           </Field>
           <Field className="min-w-56 flex-1">
             <FieldLabel htmlFor="csv-file">CSV file</FieldLabel>
-            <Input
+            <FileInput
               id="csv-file"
-              type="file"
               accept=".csv,text/csv"
-              onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+              placeholder="Choose a CSV file"
+              value={file ? [file] : []}
+              onValueChange={(files) => setFile(files[0] ?? null)}
             />
           </Field>
           <Button

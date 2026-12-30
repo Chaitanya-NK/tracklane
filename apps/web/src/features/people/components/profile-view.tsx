@@ -54,7 +54,7 @@ export function ProfileHeader({
         {isSelf ? (
           <AvatarEditor name={profile.name} image={profile.image} />
         ) : (
-          <UserAvatar user={profile} className="size-24 shrink-0" fallbackClassName="text-2xl" />
+          <UserAvatar user={profile} className="size-24 shrink-0" />
         )}
         <div className="min-w-0 flex-1 space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">

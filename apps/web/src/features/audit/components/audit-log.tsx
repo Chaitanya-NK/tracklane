@@ -14,6 +14,7 @@ import { useState, useTransition } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import { TimeAgo } from "@/components/shared/time-ago";
 import { Badge } from "@/components/ui/badge";
+import { DatePicker } from "@/components/shared/date-picker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -176,26 +177,22 @@ export function AuditLog({
             ))}
           </SelectContent>
         </Select>
-        <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          From
-          <Input
-            type="date"
-            className="h-8 w-36"
+        <div className="w-36">
+          <DatePicker
             aria-label="From date"
-            value={params.get("from") ?? ""}
-            onChange={(e) => setParam("from", e.target.value || null)}
+            placeholder="From"
+            value={params.get("from")}
+            onChange={(value) => setParam("from", value)}
           />
-        </label>
-        <label className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          To
-          <Input
-            type="date"
-            className="h-8 w-36"
+        </div>
+        <div className="w-36">
+          <DatePicker
             aria-label="To date"
-            value={params.get("to") ?? ""}
-            onChange={(e) => setParam("to", e.target.value || null)}
+            placeholder="To"
+            value={params.get("to")}
+            onChange={(value) => setParam("to", value)}
           />
-        </label>
+        </div>
         {filtered ? (
           <Button
             variant="ghost"

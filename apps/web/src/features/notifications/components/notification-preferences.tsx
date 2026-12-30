@@ -208,9 +208,15 @@ function PushSetup({
         </p>
       </div>
       {!vapidPublicKey ? (
-        <Alert title="Push isn’t set up on this server">
-          Run <code>bash .devcontainer/setup.sh</code> to generate the VAPID keys, then restart{" "}
-          <code>pnpm dev</code>.
+        <Alert title="Browser notifications aren’t turned on for this site">
+          {process.env.NODE_ENV === "production" ? (
+            "Your inbox and email still get every update. An administrator can turn push on with VAPID keys (see docs/DEPLOYMENT.md)."
+          ) : (
+            <>
+              Run <code>bash .devcontainer/setup.sh</code> to generate the VAPID keys, then restart{" "}
+              <code>pnpm dev</code>.
+            </>
+          )}
         </Alert>
       ) : !supported ? (
         <p className="text-sm text-muted-foreground">

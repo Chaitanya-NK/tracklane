@@ -25,8 +25,9 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { FileDropzone, FileItem } from "@/components/ui/file";
 import { Input } from "@/components/ui/input";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldLabel, FieldTitle } from "@/components/ui/field";
 import {
   Select,
   SelectContent,
@@ -325,33 +326,23 @@ function CreateIssueForm({
               </Field>
 
               <Field>
-                <FieldLabel htmlFor="ci-files">Attachments</FieldLabel>
-                <Input
-                  id="ci-files"
-                  type="file"
+                <FieldTitle>Attachments</FieldTitle>
+                <FileDropzone
                   multiple
-                  onChange={(e) => {
-                    const picked = Array.from(e.target.files ?? []);
-                    setFiles((f) => [...f, ...picked].slice(0, 10));
-                    e.target.value = "";
-                  }}
+                  onFiles={(picked) => setFiles((f) => [...f, ...picked].slice(0, 10))}
+                  title="Drop files here, or click to choose"
+                  hint="Up to 10 files. They upload when you create the issue."
+                  className="py-5"
                 />
                 {files.length ? (
-                  <ul className="flex flex-wrap gap-1.5">
+                  <ul className="grid gap-1.5">
                     {files.map((file, i) => (
-                      <li
-                        key={`${file.name}-${i}`}
-                        className="inline-flex items-center gap-1 rounded-md bg-surface-raised px-2 py-0.5 text-xs"
-                      >
-                        {file.name}
-                        <button
-                          type="button"
-                          className="text-muted-foreground hover:text-foreground"
-                          aria-label={`Remove ${file.name}`}
-                          onClick={() => setFiles((f) => f.filter((_, j) => j !== i))}
-                        >
-                          ×
-                        </button>
+                      <li key={`${file.name}-${i}`}>
+                        <FileItem
+                          name={file.name}
+                          size={file.size}
+                          onRemove={() => setFiles((f) => f.filter((_, j) => j !== i))}
+                        />
                       </li>
                     ))}
                   </ul>

@@ -1,2 +1,2 @@
 // Kinetic UI, re-exported so the app imports from one place. See docs/ARCHITECTURE.md (UI).
-export { RadioGroup, RadioGroupItem } from "@kineticui/ui";
+export { RadioCard, RadioGroup, RadioGroupItem } from "@kineticui/ui";

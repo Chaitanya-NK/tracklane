@@ -1,167 +1,113 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import type { Label as LabelPrimitive } from "radix-ui"
-import { Slot } from "radix-ui"
+// React Hook Form wired to Kinetic UI's Field parts. See docs/ARCHITECTURE.md (UI).
+import { Field, FieldDescription, FieldError, FieldLabel } from "@kineticui/ui";
+import { Slot } from "radix-ui";
+import { type ComponentProps, createContext, useContext, useId } from "react";
 import {
   Controller,
-  FormProvider,
-  useFormContext,
-  useFormState,
   type ControllerProps,
   type FieldPath,
   type FieldValues,
-} from "react-hook-form"
+  FormProvider,
+  useFormContext,
+  useFormState,
+} from "react-hook-form";
 
-import { Label } from "@/components/ui/label"
+const Form = FormProvider;
 
-const Form = FormProvider
+const FormFieldContext = createContext<{ name: string } | null>(null);
+const FormItemContext = createContext<{ id: string }>({ id: "" });
 
-type FormFieldContextValue<
+/** One form value: react-hook-form's Controller, with its name shared with the parts below. */
+function FormField<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> = {
-  name: TName
-}
-
-const FormFieldContext = React.createContext<FormFieldContextValue>(
-  {} as FormFieldContextValue
-)
-
-const FormField = <
-  TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->({
-  ...props
-}: ControllerProps<TFieldValues, TName>) => {
+>(props: ControllerProps<TFieldValues, TName>) {
   return (
     <FormFieldContext.Provider value={{ name: props.name }}>
       <Controller {...props} />
     </FormFieldContext.Provider>
-  )
+  );
 }
 
-const useFormField = () => {
-  const fieldContext = React.useContext(FormFieldContext)
-  const itemContext = React.useContext(FormItemContext)
-  const { getFieldState } = useFormContext()
-  const formState = useFormState({ name: fieldContext.name })
-  const fieldState = getFieldState(fieldContext.name, formState)
-
-  if (!fieldContext) {
-    throw new Error("useFormField should be used within <FormField>")
-  }
-
-  const { id } = itemContext
-
+function useFormField() {
+  const field = useContext(FormFieldContext);
+  const { id } = useContext(FormItemContext);
+  const { getFieldState } = useFormContext();
+  const formState = useFormState({ name: field?.name });
+  if (!field) throw new Error("useFormField belongs inside <FormField>");
+  const state = getFieldState(field.name, formState);
   return {
     id,
-    name: fieldContext.name,
+    name: field.name,
     formItemId: `${id}-form-item`,
     formDescriptionId: `${id}-form-item-description`,
     formMessageId: `${id}-form-item-message`,
-    ...fieldState,
-  }
+    ...state,
+  };
 }
 
-type FormItemContextValue = {
-  id: string
-}
-
-const FormItemContext = React.createContext<FormItemContextValue>(
-  {} as FormItemContextValue
-)
-
-function FormItem({ className, ...props }: React.ComponentProps<"div">) {
-  const id = React.useId()
-
+/** The field: Kinetic's Field, marked invalid while it has an error. */
+function FormItem(props: ComponentProps<typeof Field>) {
+  const id = useId();
   return (
     <FormItemContext.Provider value={{ id }}>
-      <div
-        data-slot="form-item"
-        className={cn("grid gap-2", className)}
-        {...props}
-      />
+      <FormItemField {...props} />
     </FormItemContext.Provider>
-  )
+  );
 }
 
-function FormLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
-  const { error, formItemId } = useFormField()
-
-  return (
-    <Label
-      data-slot="form-label"
-      data-error={!!error}
-      className={cn("data-[error=true]:text-destructive", className)}
-      htmlFor={formItemId}
-      {...props}
-    />
-  )
+function FormItemField(props: ComponentProps<typeof Field>) {
+  const field = useContext(FormFieldContext);
+  const { getFieldState } = useFormContext();
+  const formState = useFormState({ name: field?.name });
+  const invalid = field ? Boolean(getFieldState(field.name, formState).error) : false;
+  return <Field data-invalid={invalid || undefined} {...props} />;
 }
 
-function FormControl({ ...props }: React.ComponentProps<typeof Slot.Root>) {
-  const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
+function FormLabel(props: ComponentProps<typeof FieldLabel>) {
+  const { formItemId } = useFormField();
+  return <FieldLabel htmlFor={formItemId} {...props} />;
+}
 
+/** The control itself (Input, Select…), wired to the label, the help text and the error. */
+function FormControl(props: ComponentProps<typeof Slot.Root>) {
+  const { error, formItemId, formDescriptionId, formMessageId } = useFormField();
   return (
     <Slot.Root
-      data-slot="form-control"
       id={formItemId}
-      aria-describedby={
-        !error
-          ? `${formDescriptionId}`
-          : `${formDescriptionId} ${formMessageId}`
-      }
-      aria-invalid={!!error}
+      aria-describedby={error ? `${formDescriptionId} ${formMessageId}` : formDescriptionId}
+      aria-invalid={Boolean(error)}
       {...props}
     />
-  )
+  );
 }
 
-function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
-  const { formDescriptionId } = useFormField()
-
-  return (
-    <p
-      data-slot="form-description"
-      id={formDescriptionId}
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  )
+function FormDescription(props: ComponentProps<typeof FieldDescription>) {
+  const { formDescriptionId } = useFormField();
+  return <FieldDescription id={formDescriptionId} {...props} />;
 }
 
-function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
-  const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
-
-  if (!body) {
-    return null
-  }
-
+/** The field's error, or its children when there's none (or nothing at all). */
+function FormMessage({ children, ...props }: ComponentProps<typeof FieldError>) {
+  const { error, formMessageId } = useFormField();
+  const body = error ? String(error.message ?? "") : children;
+  if (!body) return null;
   return (
-    <p
-      data-slot="form-message"
-      id={formMessageId}
-      className={cn("text-sm text-destructive", className)}
-      {...props}
-    >
+    <FieldError id={formMessageId} {...props}>
       {body}
-    </p>
-  )
+    </FieldError>
+  );
 }
 
 export {
-  useFormField,
   Form,
-  FormItem,
-  FormLabel,
   FormControl,
   FormDescription,
-  FormMessage,
   FormField,
-}
+  FormItem,
+  FormLabel,
+  FormMessage,
+  useFormField,
+};

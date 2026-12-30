@@ -50,18 +50,27 @@ Components come from [Kinetic UI](https://github.com/Chaitanya-NK/kinetic-ui) (`
 `@kineticui/ui` directly, so each file there is the single place that bridges an API difference:
 
 - Most files only re-export Kinetic parts under shadcn's names.
-- `card`, `input`, `input-group`, `table`, `tabs`, `kbd` and `popover` wrap Kinetic parts where
-  the behaviour differs. Examples: Kinetic swaps TableHead and TableHeader; its Input puts
-  className on the inner `<input>`; its TabsTrigger can't take asChild.
-- `avatar`, `breadcrumb`, `pagination`, `calendar`, `chart` and `form` are still local shadcn
-  code. Kinetic's versions take props instead of parts, or wrap a different library.
+- Some wrap a Kinetic part where it behaves differently from shadcn:
+  - `card`, `input` and `input-group`, for padding and spacing;
+  - `table` and `tabs` (Kinetic swaps TableHead and TableHeader; its TabsTrigger can't take
+    asChild);
+  - `dropdown-menu` and `context-menu`, whose items can't take asChild either;
+  - `avatar`, for any size and square avatars;
+  - `breadcrumb`, which renders Next.js links and so works in server components;
+  - `form`, which is react-hook-form wired to Kinetic's Field parts.
+- Dates use Kinetic's Calendar in `components/shared/date-picker` (clearable, compact). Files use
+  `FileDropzone`, `FileInput` and `FileButton` from `components/ui/file`.
+- Only `chart` is still shadcn's Recharts wrapper: Kinetic's charts have no step lines (burndown)
+  or stacked areas (cumulative flow) yet.
 
 Tokens are Kinetic's `--kn-*` variables (`globals.css` imports `@kineticui/core/styles.css` and
 `shadcn-compat.css`). Names such as `text-muted-foreground`, `bg-primary` and `bg-popover` still
 work. Two don't: in Kinetic, `accent` is the brand colour and `muted` is secondary text. For a
 subtle background use `bg-surface-raised`. The root layout sets `data-accent="blue"`
 (brand colour) and `data-kn-density="compact"` (36px controls). next-themes sets the
-light/dark class, light by default.
+light/dark class, light by default. In light mode Kinetic 0.9.0 highlights hover/selected
+states with white, so `globals.css` makes those a light gray, makes floating panels white, and
+gives the active sidebar item the brand tint.
 
 ## Server layering
 

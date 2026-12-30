@@ -1,7 +1,17 @@
 "use client";
 
 import { suggestProjectKey, type ProjectType } from "@tracklane/core";
-import { CheckIcon } from "lucide-react";
+import {
+  BriefcaseIcon,
+  Code2Icon,
+  HeadsetIcon,
+  KanbanSquareIcon,
+  type LucideIcon,
+  MapIcon,
+  MegaphoneIcon,
+  RepeatIcon,
+  SparklesIcon,
+} from "lucide-react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useAction } from "next-safe-action/hooks";
@@ -20,21 +30,39 @@ import {
   FieldTitle,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Chip, ChipGroup } from "@/components/ui/chip";
+import { RadioCard, RadioGroup } from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
+import { Stepper } from "@/components/ui/stepper";
 import { Textarea } from "@/components/ui/textarea";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { inviteMembersAction } from "@/features/members/server/actions";
 import { createProjectAction } from "@/features/projects/server/actions";
-import { cn } from "@/lib/utils";
 import { TEAM_SIZES, USE_CASES } from "../model";
 import { setWorkspaceProfileAction } from "../server/actions";
 
 const STEPS = ["Your team", "Invite teammates", "First project"] as const;
 
-const TEMPLATES: Record<ProjectType, { title: string; description: string }> = {
-  scrum: { title: "Scrum", description: "Sprints, backlog and velocity." },
-  kanban: { title: "Kanban", description: "A continuous flow board with WIP limits." },
+const TEMPLATES: Record<ProjectType, { title: string; description: string; icon: LucideIcon }> = {
+  scrum: {
+    title: "Scrum",
+    description: "Plan work in sprints, groom a backlog and track velocity.",
+    icon: RepeatIcon,
+  },
+  kanban: {
+    title: "Kanban",
+    description: "Work flows across a board continuously, with WIP limits.",
+    icon: KanbanSquareIcon,
+  },
+};
+
+const USE_CASE_DETAILS: Record<string, { icon: LucideIcon; description: string }> = {
+  software: { icon: Code2Icon, description: "Sprints, bugs and releases" },
+  it: { icon: HeadsetIcon, description: "Requests, SLAs and approvals" },
+  product: { icon: MapIcon, description: "Roadmaps, goals and timelines" },
+  marketing: { icon: MegaphoneIcon, description: "Campaigns and launches" },
+  ops: { icon: BriefcaseIcon, description: "Recurring work and checklists" },
+  other: { icon: SparklesIcon, description: "We'll keep it flexible" },
 };
 
 function errorText(err: unknown): string | null {
@@ -86,33 +114,12 @@ export function OnboardingWizard({
     Record<string, { _errors?: string[] }> | undefined;
 
   return (
-    <div className="space-y-6">
-      <ol className="flex items-center gap-2" aria-label="Setup progress">
-        {STEPS.map((label, i) => (
-          <li key={label} className="flex flex-1 items-center gap-2">
-            <span
-              className={cn(
-                "flex size-6 shrink-0 items-center justify-center rounded-full border text-xs",
-                i < step && "border-primary bg-primary text-primary-foreground",
-                i === step && "border-primary text-primary",
-              )}
-              aria-hidden="true"
-            >
-              {i < step ? <CheckIcon className="size-3.5" /> : i + 1}
-            </span>
-            <span
-              className={cn("text-xs", i === step ? "font-medium" : "text-muted-foreground")}
-              aria-current={i === step ? "step" : undefined}
-            >
-              {label}
-            </span>
-          </li>
-        ))}
-      </ol>
+    <div className="space-y-8">
+      <Stepper steps={[...STEPS]} current={step} />
 
       {step === 0 ? (
         <form
-          className="space-y-6"
+          className="flex flex-col gap-8"
           onSubmit={(e) => {
             e.preventDefault();
             profile.execute({ slug, teamSize, useCases });
@@ -120,34 +127,55 @@ export function OnboardingWizard({
         >
           <FieldSet>
             <FieldLegend>How big is your team?</FieldLegend>
-            <ToggleGroup
-              type="single"
-              value={teamSize}
-              onValueChange={setTeamSize}
-              className="flex-wrap"
+            <ChipGroup
+              aria-label="Team size"
+              value={teamSize ? [teamSize] : []}
+              onValueChange={(v) => setTeamSize(v[0] ?? "")}
+              className="flex flex-wrap gap-2"
             >
               {TEAM_SIZES.map((s) => (
-                <ToggleGroupItem key={s} value={s} aria-label={`Team size ${s}`}>
+                <Chip key={s} value={s}>
                   {s}
-                </ToggleGroupItem>
+                </Chip>
               ))}
-            </ToggleGroup>
+            </ChipGroup>
           </FieldSet>
           <FieldSet>
             <FieldLegend>What will you use {workspaceName} for?</FieldLegend>
-            <FieldDescription>Pick all that apply.</FieldDescription>
-            <ToggleGroup
-              type="multiple"
-              value={useCases}
-              onValueChange={setUseCases}
-              className="grid grid-cols-2"
-            >
-              {USE_CASES.map((u) => (
-                <ToggleGroupItem key={u.id} value={u.id} className="justify-start">
-                  {u.label}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
+            <FieldDescription>
+              Pick all that apply. We&apos;ll suggest the right project template.
+            </FieldDescription>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {USE_CASES.map((u) => {
+                const { icon: Icon, description } = USE_CASE_DETAILS[u.id] ?? {
+                  icon: SparklesIcon,
+                  description: "",
+                };
+                const checked = useCases.includes(u.id);
+                return (
+                  <FieldLabel key={u.id} htmlFor={`use-case-${u.id}`}>
+                    <Field orientation="horizontal">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent-soft-foreground">
+                        <Icon className="size-[18px]" aria-hidden="true" />
+                      </span>
+                      <FieldContent>
+                        <FieldTitle>{u.label}</FieldTitle>
+                        <FieldDescription>{description}</FieldDescription>
+                      </FieldContent>
+                      <Checkbox
+                        id={`use-case-${u.id}`}
+                        checked={checked}
+                        onCheckedChange={(on) =>
+                          setUseCases((list) =>
+                            on ? [...list, u.id] : list.filter((id) => id !== u.id),
+                          )
+                        }
+                      />
+                    </Field>
+                  </FieldLabel>
+                );
+              })}
+            </div>
           </FieldSet>
           {profile.result.serverError ? (
             <Alert tone="danger">{errorText(profile.result.serverError)}</Alert>
@@ -266,18 +294,23 @@ export function OnboardingWizard({
             </Field>
             <FieldSet>
               <FieldLegend variant="label">Template</FieldLegend>
-              <RadioGroup value={type} onValueChange={(v) => setType(v as ProjectType)}>
-                {(Object.keys(TEMPLATES) as ProjectType[]).map((t) => (
-                  <FieldLabel key={t} htmlFor={`onboarding-type-${t}`}>
-                    <Field orientation="horizontal">
-                      <FieldContent>
-                        <FieldTitle>{TEMPLATES[t].title}</FieldTitle>
-                        <FieldDescription>{TEMPLATES[t].description}</FieldDescription>
-                      </FieldContent>
-                      <RadioGroupItem value={t} id={`onboarding-type-${t}`} />
-                    </Field>
-                  </FieldLabel>
-                ))}
+              <RadioGroup
+                value={type}
+                onValueChange={(v) => setType(v as ProjectType)}
+                className="grid gap-3 sm:grid-cols-2"
+              >
+                {(Object.keys(TEMPLATES) as ProjectType[]).map((t) => {
+                  const { title, description, icon: Icon } = TEMPLATES[t];
+                  return (
+                    <RadioCard
+                      key={t}
+                      value={t}
+                      title={title}
+                      description={description}
+                      aside={<Icon className="size-5 text-muted-foreground" aria-hidden="true" />}
+                    />
+                  );
+                })}
               </RadioGroup>
             </FieldSet>
           </FieldGroup>

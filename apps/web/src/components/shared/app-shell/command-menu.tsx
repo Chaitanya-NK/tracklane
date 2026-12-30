@@ -220,13 +220,15 @@ export function CommandMenu() {
         }}
         title="Command menu"
         description="Search issues or run a command"
+        className="sm:max-w-2xl"
       >
         <CommandInput
+          className="h-14 text-base"
           placeholder="Search issues or run a command…"
           value={query}
           onValueChange={setQuery}
         />
-        <CommandList>
+        <CommandList className="max-h-[min(60vh,520px)]">
           <CommandEmpty>
             {search.isPending ? (
               <span className="inline-flex items-center gap-2">

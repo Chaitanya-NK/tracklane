@@ -30,3 +30,19 @@ test("project public pages can be toggled", async ({ page }) => {
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-checked", before ?? "false");
 });
+
+test("the user and workspace menus open, and their links work", async ({ page }) => {
+  await page.goto("/acme/projects");
+  await page.getByRole("button", { name: /Demo User/ }).click();
+  await expect(page.getByRole("menuitem", { name: "Your profile" })).toBeVisible();
+  await expect(page.getByRole("menuitem", { name: "Sign out" })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Account settings" }).click();
+  await expect(page).toHaveURL(/\/acme\/settings\/account/);
+
+  await page
+    .getByRole("button", { name: /Acme Labs/ })
+    .first()
+    .click();
+  await expect(page.getByRole("menuitem", { name: /Create workspace/ })).toBeVisible();
+  await expect(page.getByText("Something went wrong")).toHaveCount(0);
+});

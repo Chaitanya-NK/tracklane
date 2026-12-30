@@ -17,13 +17,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination";
+import { Pagination } from "@/components/ui/pagination";
 import { Spinner } from "@/components/ui/spinner";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useStoredState } from "@/hooks/use-stored-state";
@@ -258,33 +252,12 @@ export function SearchWorkspace({
             }}
           />
           {outcome.total > outcome.pageSize ? (
-            <Pagination className="mt-4">
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious
-                    href="#"
-                    aria-disabled={outcome.page <= 1}
-                    className={outcome.page <= 1 ? "pointer-events-none opacity-50" : undefined}
-                    onClick={(e) => (e.preventDefault(), run(query, outcome.page - 1))}
-                  />
-                </PaginationItem>
-                <PaginationItem className="px-3 text-sm text-muted-foreground">
-                  Page {outcome.page} of {Math.ceil(outcome.total / outcome.pageSize)}
-                </PaginationItem>
-                <PaginationItem>
-                  <PaginationNext
-                    href="#"
-                    aria-disabled={outcome.page * outcome.pageSize >= outcome.total}
-                    className={
-                      outcome.page * outcome.pageSize >= outcome.total
-                        ? "pointer-events-none opacity-50"
-                        : undefined
-                    }
-                    onClick={(e) => (e.preventDefault(), run(query, outcome.page + 1))}
-                  />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
+            <Pagination
+              className="mt-4"
+              page={outcome.page}
+              totalPages={Math.ceil(outcome.total / outcome.pageSize)}
+              onPageChange={(page) => run(query, page)}
+            />
           ) : null}
         </div>
       )}

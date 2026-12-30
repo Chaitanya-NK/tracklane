@@ -18,7 +18,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { workspacePath } from "@/config/navigation";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar } from "@/components/ui/avatar";
 import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -31,11 +31,7 @@ interface WorkspaceOption {
 
 function WorkspaceAvatar({ name, className }: { name: string; className?: string }) {
   return (
-    <Avatar className={cn("size-8 rounded-lg", className)} aria-hidden="true">
-      <AvatarFallback className="rounded-lg bg-primary text-xs font-semibold text-primary-foreground">
-        {initials(name)}
-      </AvatarFallback>
-    </Avatar>
+    <Avatar square initials={initials(name)} color="#3b4fe0" className={cn("size-8", className)} />
   );
 }
 
