@@ -1,0 +1,119 @@
+# The production server. up.sh starts it with the settings from prod.env and the secrets
+# from AWS. See docs/aws.md.
+name: tracklane
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: 10m, max-file: "5" }
+
+x-app: &app
+  image: ${IMAGE:?set IMAGE}:${VERSION:?set VERSION}
+  restart: unless-stopped
+  logging: *logging
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &env
+    NODE_ENV: production
+    DATABASE_URL: postgresql://tracklane:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/tracklane
+    NEXT_PUBLIC_APP_URL: https://${SITE_ADDRESS:?set SITE_ADDRESS}
+    BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+    REALTIME_INTERNAL_URL: http://realtime:4001
+    INTERNAL_APP_URL: http://web:3000
+    REALTIME_PORT: "4001"
+    EMAIL_TRANSPORT: ${EMAIL_TRANSPORT:-ses}
+    MAIL_FROM: ${MAIL_FROM:?set MAIL_FROM}
+    AWS_REGION: ${AWS_REGION:-ap-south-1}
+    GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+    GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+    GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+    NEXT_PUBLIC_VAPID_PUBLIC_KEY: ${NEXT_PUBLIC_VAPID_PUBLIC_KEY:-}
+    VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+    VAPID_SUBJECT: mailto:${SUPPORT_EMAIL:-tracklane@chaitanya-nk.com}
+    WEBHOOK_ALLOW_PRIVATE_URLS: "false"
+    LOG_LEVEL: info
+
+services:
+  # No published port: only the services below can reach it.
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: tracklane
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: tracklane
+    # A 2 GB server: modest caches.
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=50"]
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracklane -d tracklane"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # Applies pending migrations, then exits. The app waits for it.
+  migrate:
+    <<: *app
+    restart: "no"
+    working_dir: /app/packages/db
+    command: ["node_modules/.bin/prisma", "migrate", "deploy"]
+    depends_on: { postgres: { condition: service_healthy } }
+
+  web:
+    <<: *app
+    working_dir: /app/apps/web
+    command: ["node_modules/.bin/next", "start", "--hostname", "0.0.0.0", "--port", "3000"]
+    environment:
+      <<: *env
+      NODE_OPTIONS: --max-old-space-size=512
+    volumes: ["uploads:/app/.data/uploads"]
+    depends_on: { migrate: { condition: service_completed_successfully } }
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  realtime:
+    <<: *app
+    working_dir: /app/apps/realtime
+    command: ["node_modules/.bin/tsx", "src/index.ts"]
+    environment:
+      <<: *env
+      NODE_OPTIONS: --max-old-space-size=192
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  worker:
+    <<: *app
+    working_dir: /app/apps/worker
+    command: ["node_modules/.bin/tsx", "src/index.ts"]
+    stop_grace_period: 30s
+    environment:
+      <<: *env
+      NODE_OPTIONS: --max-old-space-size=256
+    depends_on: { migrate: { condition: service_completed_successfully } }
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    logging: *logging
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${SITE_ADDRESS}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [web, realtime]
+
+volumes:
+  postgres:
+  uploads:
+  caddy-data:
+  caddy-config:

@@ -97,3 +97,74 @@ jobs:
       - name: Logs
         if: always()
         run: docker compose -f deploy/docker-compose.yml logs --tail 150
+
+  infra:
+    name: Terraform and shell scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - name: Terraform format and validate
+        run: |
+          terraform -chdir=infra/prod fmt -check -diff
+          terraform -chdir=infra/prod init -backend=false -input=false -lockfile=readonly
+          terraform -chdir=infra/prod validate
+      - name: ShellCheck
+        run: git ls-files -z '*.sh' | xargs -0 shellcheck -x
+
+  arm64:
+    name: Arm image (as Jenkins builds it) and the production stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+      - name: Build the image for linux/arm64
+        run: scripts/ci.sh image v0.0.0-ci
+      - name: Scan it like Jenkins does
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
+            image --quiet --ignore-unfixed --severity HIGH,CRITICAL ghcr.io/chaitanya-nk/tracklane:v0.0.0-ci
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
+            image --quiet --ignore-unfixed --severity CRITICAL --exit-code 1 ghcr.io/chaitanya-nk/tracklane:v0.0.0-ci
+      - name: Start deploy/server/compose.prod.yaml over plain HTTP
+        run: |
+          cp deploy/Caddyfile deploy/server/
+          cat > deploy/server/compose.ci.yaml <<'YAML'
+          services:
+            caddy: { environment: { DOMAIN: ":80" } }
+            migrate: { environment: { NEXT_PUBLIC_APP_URL: http://localhost } }
+            web: { environment: { NEXT_PUBLIC_APP_URL: http://localhost } }
+            realtime: { environment: { NEXT_PUBLIC_APP_URL: http://localhost } }
+            worker: { environment: { NEXT_PUBLIC_APP_URL: http://localhost } }
+          YAML
+          set -a; source deploy/server/prod.env; set +a
+          export VERSION=v0.0.0-ci POSTGRES_PASSWORD="$(openssl rand -hex 16)" BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+          docker compose -f deploy/server/compose.prod.yaml -f deploy/server/compose.ci.yaml up -d
+      - name: Wait for the new version
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://localhost/api/health | grep -q '"version":"v0.0.0-ci"'; then echo ready; exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Smoke test
+        run: |
+          set -e
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost/sign-in)" = 200
+          curl -fsS -X POST http://localhost/api/auth/sign-up/email \
+            -H 'content-type: application/json' -H 'origin: http://localhost' \
+            -d '{"name":"CI","email":"ci@example.com","password":"ci-password-123"}' | grep -q '"user"'
+          curl -fsS "http://localhost/api/realtime/?EIO=4&transport=polling" | grep -q '"sid"'
+          docker inspect --format '{{.Architecture}}' ghcr.io/chaitanya-nk/tracklane:v0.0.0-ci | grep -qx arm64
+      - name: Logs
+        if: always()
+        run: |
+          set -a; source deploy/server/prod.env; set +a
+          export VERSION=v0.0.0-ci POSTGRES_PASSWORD=x BETTER_AUTH_SECRET=x
+          docker compose -f deploy/server/compose.prod.yaml -f deploy/server/compose.ci.yaml logs --tail 100 || true
