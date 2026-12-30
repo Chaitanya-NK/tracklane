@@ -36,7 +36,7 @@ make up      # start it, or apply new settings
 make stop    # stop it, and keep its data
 ```
 
-It's at <http://jenkins.localhost:18080>, user `admin`, folder **Tracklane**.
+It's at <http://jenkins.localhost:18081>, user `admin`, folder **Tracklane**.
 
 **To deploy:** **Tracklane → Production → Build with Parameters**, choose patch/minor/major.
 When the checks pass, it waits up to a day for you to press **Deploy**. To put an older
