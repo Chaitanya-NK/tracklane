@@ -42,8 +42,8 @@
 <rect x="749.0" y="509.5" width="34.1" height="21" rx="6" fill="#eef6fb"/>
 <text x="766" y="525" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">SQL</text>
 <path d="M729,705 L766,705 L766,625" fill="none" stroke="#33475b" stroke-width="1.7" marker-start="url(#b)"/>
-<rect x="734.8" y="717.5" width="94.4" height="21" rx="6" fill="#eef6fb"/>
-<text x="782" y="733" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">events, docs</text>
+<rect x="739.5" y="717.5" width="101.1" height="21" rx="6" fill="#eef6fb"/>
+<text x="790" y="733" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">change events</text>
 <path d="M1013,625 L934,625" fill="none" stroke="#33475b" stroke-width="1.7" marker-end="url(#a)"/>
 <rect x="952.6" y="598.5" width="40.8" height="21" rx="6" fill="#eef6fb"/>
 <text x="973" y="614" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">jobs</text>
@@ -113,7 +113,7 @@
 <g transform="translate(645,669) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></g>
 <text x="662" y="736" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Realtime</text>
 <text x="662" y="774" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">live updates, presence,</text>
-<text x="662" y="791" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">shared docs</text>
+<text x="662" y="791" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">whiteboard edits</text>
 <rect x="806.0" y="577" width="126" height="96" rx="16" fill="#2b3f9e" filter="url(#s)"/>
 <g transform="translate(852,589) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></g>
 <text x="869" y="656" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Postgres</text>
