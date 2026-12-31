@@ -77,6 +77,8 @@ updates, backups and other layouts.
 
 ## What's running
 
+![One small EC2 server runs Caddy, the web app, realtime, the worker and PostgreSQL in Docker Compose. Jenkins on your laptop deploys to it, and it uses S3, SES, Secrets Manager and an IAM role at AWS.](docs/architecture.svg)
+
 | Process               | Port | What it does                                                 |
 | --------------------- | ---- | ------------------------------------------------------------ |
 | `@tracklane/web`      | 3000 | Next.js app — UI, server actions and the REST API            |
