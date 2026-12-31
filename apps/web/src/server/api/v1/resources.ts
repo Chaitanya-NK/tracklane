@@ -68,6 +68,46 @@ async function labelIds(projectId: string, names: string[] | undefined) {
   return labels.map((l) => l.id);
 }
 
+async function componentIdsByNames(projectId: string, names: string[] | undefined) {
+  if (!names) return undefined;
+  const components = await db.projectComponent.findMany({
+    where: { projectId, name: { in: names, mode: "insensitive" } },
+    select: { id: true, name: true },
+  });
+  const missing = names.filter(
+    (n) => !components.some((c) => c.name.toLowerCase() === n.toLowerCase()),
+  );
+  if (missing.length)
+    throw new AppError("validation_failed", `Unknown components: ${missing.join(", ")}`, {
+      field: "components",
+    });
+  return components.map((c) => c.id);
+}
+
+/**
+ * A release by name in the project. Released ones are fine (imports carry old work); archived
+ * ones are refused here with a clear message, as the issue service refuses them for the UI too.
+ */
+async function releaseIdByName(projectId: string, name: string | null | undefined) {
+  if (name === undefined) return undefined;
+  if (name === null) return null;
+  const release = await db.release.findFirst({
+    where: { projectId, name: { equals: name, mode: "insensitive" } },
+    select: { id: true, name: true, status: true },
+  });
+  if (!release)
+    throw new AppError("validation_failed", `There's no release called ${name}`, {
+      field: "release",
+    });
+  if (release.status === "archived")
+    throw new AppError(
+      "validation_failed",
+      `${release.name} is archived. Unarchive it to add issues to it`,
+      { field: "release" },
+    );
+  return release.id;
+}
+
 async function statusIdByName(projectId: string, name: string | undefined) {
   if (name === undefined) return undefined;
   const status = await db.workflowStatus.findFirst({
@@ -97,6 +137,8 @@ export const createIssueSchema = z.object({
   assignee: z.string().email().nullable().optional(),
   parent: z.string().nullable().optional(),
   labels: z.array(z.string()).max(20).optional(),
+  components: z.array(z.string()).max(20).optional().describe("Component names"),
+  release: z.string().nullable().optional().describe("Release (fix version) name"),
   estimate: z.number().int().min(0).max(1000).nullable().optional(),
   startDate: date.nullable().optional(),
   dueDate: date.nullable().optional(),
@@ -123,6 +165,8 @@ export async function apiCreateIssue(ctx: ApiContext, input: z.infer<typeof crea
     assigneeId: await userIdByEmail(ctx, input.assignee),
     parentId: await parentId(ctx, input.parent),
     labelIds: await labelIds(project.id, input.labels),
+    componentIds: await componentIdsByNames(project.id, input.components),
+    releaseId: await releaseIdByName(project.id, input.release),
     estimate: input.estimate,
     startDate: input.startDate,
     dueDate: input.dueDate,
@@ -140,6 +184,8 @@ export const updateIssueSchema = z
     assignee: z.string().email().nullable(),
     parent: z.string().nullable(),
     labels: z.array(z.string()).max(20),
+    components: z.array(z.string()).max(20),
+    release: z.string().nullable(),
     estimate: z.number().int().min(0).max(1000).nullable(),
     startDate: date.nullable(),
     dueDate: date.nullable(),
@@ -165,6 +211,8 @@ export async function apiUpdateIssue(
       assigneeId: await userIdByEmail(ctx, input.assignee),
       parentId: await parentId(ctx, input.parent),
       labelIds: await labelIds(issue.projectId, input.labels),
+      componentIds: await componentIdsByNames(issue.projectId, input.components),
+      releaseId: await releaseIdByName(issue.projectId, input.release),
       estimate: input.estimate,
       startDate: input.startDate,
       dueDate: input.dueDate,
@@ -247,7 +295,28 @@ export async function apiListProjects(ctx: ApiContext) {
       lead: { select: { id: true, name: true, email: true } },
       statuses: { orderBy: { position: "asc" }, select: { id: true, name: true, category: true } },
       labels: { orderBy: { name: "asc" }, select: { name: true } },
+      components: {
+        orderBy: { name: "asc" },
+        select: {
+          name: true,
+          description: true,
+          lead: { select: { name: true, email: true } },
+        },
+      },
+      releases: {
+        orderBy: [{ releaseDate: { sort: "asc", nulls: "last" } }, { name: "asc" }],
+        select: { name: true, status: true, startDate: true, releaseDate: true },
+      },
     },
   });
-  return projects.map((p) => ({ ...p, labels: p.labels.map((l) => l.name) }));
+  const day = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
+  return projects.map((p) => ({
+    ...p,
+    labels: p.labels.map((l) => l.name),
+    releases: p.releases.map((r) => ({
+      ...r,
+      startDate: day(r.startDate),
+      releaseDate: day(r.releaseDate),
+    })),
+  }));
 }

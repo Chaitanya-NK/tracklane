@@ -54,6 +54,7 @@ export const issueResourceSelect = {
   resolution: { select: { name: true } },
   customType: { select: { name: true } },
   labels: { select: { label: { select: { name: true } } } },
+  components: { select: { component: { select: { name: true } } } },
   workspace: { select: { slug: true } },
 } satisfies Prisma.IssueSelect;
 
@@ -84,6 +85,7 @@ export function toIssueResource(issue: IssueResourceRow) {
     release: issue.release,
     parent: issue.parent ? formatIssueKey(issue.parent.project.key, issue.parent.number) : null,
     labels: issue.labels.map((l) => l.label.name),
+    components: issue.components.map((c) => c.component.name).sort((a, b) => a.localeCompare(b)),
     createdAt: issue.createdAt.toISOString(),
     updatedAt: issue.updatedAt.toISOString(),
     resolvedAt: issue.resolvedAt?.toISOString() ?? null,

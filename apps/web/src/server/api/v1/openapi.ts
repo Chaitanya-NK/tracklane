@@ -56,7 +56,8 @@ export function openApiSpec(serverUrl: string) {
         get: {
           tags: ["Projects"],
           summary: "List projects",
-          description: "Active projects with their workflow statuses and labels.",
+          description:
+            "Active projects with their workflow statuses, labels, components and releases. Use the names when you create or update issues.",
           operationId: "listProjects",
           responses: {
             "200": json(data({ type: "array", items: ref("Project") })),
@@ -76,7 +77,14 @@ export function openApiSpec(serverUrl: string) {
               in: "query",
               description: "TQL query. Defaults to `ORDER BY updated DESC`.",
               schema: { type: "string" },
-              example: "project = WEB AND statusCategory != done ORDER BY priority DESC",
+              examples: {
+                open: {
+                  summary: "Open work by priority",
+                  value: "project = WEB AND statusCategory != done ORDER BY priority DESC",
+                },
+                release: { summary: "In a release", value: 'project = KUI AND release = "0.10.0"' },
+                component: { summary: "In a component", value: "project = KUI AND component = ui" },
+              },
             },
             { name: "page", in: "query", schema: { type: "integer", minimum: 1, default: 1 } },
             {
@@ -111,7 +119,20 @@ export function openApiSpec(serverUrl: string) {
           operationId: "createIssue",
           requestBody: {
             required: true,
-            content: { "application/json": { schema: ref("IssueCreate") } },
+            content: {
+              "application/json": {
+                schema: ref("IssueCreate"),
+                example: {
+                  project: "KUI",
+                  title: "TabsTrigger supports asChild",
+                  type: "bug",
+                  priority: "highest",
+                  labels: ["shadcn-compat"],
+                  components: ["ui"],
+                  release: "0.10.0",
+                },
+              },
+            },
           },
           responses: { "201": json(data(ref("Issue")), "Created"), ...errors },
         },
@@ -136,7 +157,12 @@ export function openApiSpec(serverUrl: string) {
           operationId: "updateIssue",
           requestBody: {
             required: true,
-            content: { "application/json": { schema: ref("IssueUpdate") } },
+            content: {
+              "application/json": {
+                schema: ref("IssueUpdate"),
+                example: { release: null, components: ["ui", "docs-site"] },
+              },
+            },
           },
           responses: { "200": json(data(ref("Issue"))), ...errors },
         },
@@ -267,6 +293,33 @@ export function openApiSpec(serverUrl: string) {
             lead: ref("Person"),
             statuses: { type: "array", items: ref("Status") },
             labels: { type: "array", items: { type: "string" } },
+            components: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  name: { type: "string" },
+                  description: { type: "string" },
+                  lead: {
+                    type: ["object", "null"],
+                    properties: { name: { type: "string" }, email: { type: "string" } },
+                  },
+                },
+              },
+            },
+            releases: {
+              type: "array",
+              description: "Ordered by release date (undated last), then name",
+              items: {
+                type: "object",
+                properties: {
+                  name: { type: "string", example: "0.10.0" },
+                  status: { type: "string", enum: ["unreleased", "released", "archived"] },
+                  startDate: { type: ["string", "null"], format: "date" },
+                  releaseDate: { type: ["string", "null"], format: "date" },
+                },
+              },
+            },
           },
         },
         Issue: {
@@ -305,6 +358,11 @@ export function openApiSpec(serverUrl: string) {
             },
             parent: { type: ["string", "null"], description: "Parent issue key" },
             labels: { type: "array", items: { type: "string" } },
+            components: {
+              type: "array",
+              items: { type: "string" },
+              description: "Component names, sorted",
+            },
             createdAt: { type: "string", format: "date-time" },
             updatedAt: { type: "string", format: "date-time" },
             resolvedAt: { type: ["string", "null"], format: "date-time" },
@@ -327,6 +385,19 @@ export function openApiSpec(serverUrl: string) {
               items: { type: "string" },
               description: "Existing label names",
             },
+            components: {
+              type: "array",
+              items: { type: "string" },
+              maxItems: 20,
+              description:
+                "Existing component names (any case). Unknown names: 422 with field `components`",
+            },
+            release: {
+              type: ["string", "null"],
+              description:
+                "Release (fix version) name (any case). Unknown or archived: 422 with field `release`",
+              example: "0.10.0",
+            },
             estimate: { type: ["integer", "null"] },
             startDate: { type: ["string", "null"], format: "date" },
             dueDate: { type: ["string", "null"], format: "date" },
@@ -347,6 +418,16 @@ export function openApiSpec(serverUrl: string) {
               type: "array",
               items: { type: "string" },
               description: "Replaces all labels",
+            },
+            components: {
+              type: "array",
+              items: { type: "string" },
+              maxItems: 20,
+              description: "Replaces all components; `[]` clears them",
+            },
+            release: {
+              type: ["string", "null"],
+              description: "Release name; `null` clears it",
             },
             estimate: { type: ["integer", "null"] },
             startDate: { type: ["string", "null"], format: "date" },

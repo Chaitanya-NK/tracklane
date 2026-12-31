@@ -97,8 +97,9 @@ export function ApiReference({ spec }: { spec: OpenApiSpec }) {
       description?: string;
       schema: Schema;
       example?: string;
+      examples?: Record<string, { summary?: string; value: string }>;
     }[];
-    requestBody?: { content: { "application/json": { schema: Schema } } };
+    requestBody?: { content: { "application/json": { schema: Schema; example?: unknown } } };
     responses: Record<string, { description: string }>;
   };
   const operations = Object.entries(spec.paths).flatMap(([path, item]) =>
@@ -177,6 +178,7 @@ export function ApiReference({ spec }: { spec: OpenApiSpec }) {
         {operations.map(({ path, method, op, pathParams }) => {
           const params = [...pathParams, ...(op.parameters ?? [])];
           const body = op.requestBody?.content["application/json"].schema;
+          const bodyExample = op.requestBody?.content["application/json"].example;
           return (
             <Card key={op.operationId} id={slugify(op.operationId)} className="scroll-mt-6">
               <CardHeader>
@@ -212,11 +214,16 @@ export function ApiReference({ spec }: { spec: OpenApiSpec }) {
                             </TableCell>
                             <TableCell className="text-xs whitespace-normal">
                               {p.description}
-                              {p.example ? (
-                                <code className="mt-1 block font-mono text-[11px] text-muted-foreground">
-                                  {p.example}
-                                </code>
-                              ) : null}
+                              {[p.example, ...Object.values(p.examples ?? {}).map((e) => e.value)]
+                                .filter(Boolean)
+                                .map((example) => (
+                                  <code
+                                    key={example}
+                                    className="mt-1 block font-mono text-[11px] text-muted-foreground"
+                                  >
+                                    {example}
+                                  </code>
+                                ))}
                             </TableCell>
                           </TableRow>
                         ))}
@@ -228,6 +235,11 @@ export function ApiReference({ spec }: { spec: OpenApiSpec }) {
                   <div className="space-y-1">
                     <h3 className="text-sm font-medium">JSON body</h3>
                     <Fields schema={body} spec={spec} />
+                    {bodyExample ? (
+                      <pre className="mt-2 overflow-x-auto rounded-lg bg-muted p-4 font-mono text-xs">
+                        {JSON.stringify(bodyExample, null, 2)}
+                      </pre>
+                    ) : null}
                   </div>
                 ) : null}
                 <div className="flex flex-wrap gap-2 text-xs">

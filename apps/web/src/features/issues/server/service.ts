@@ -63,6 +63,7 @@ const snapshotSelect = {
   parent: { select: { number: true } },
   sprint: { select: { name: true } },
   labels: { select: { label: { select: { id: true, name: true } } } },
+  components: { select: { component: { select: { name: true } } } },
   _count: { select: { children: true } },
 } satisfies Prisma.IssueSelect;
 
@@ -83,6 +84,7 @@ function snapshot(issue: IssueRow): IssueSnapshot {
     estimate: issue.estimate,
     parent: issue.parent ? formatIssueKey(issue.project.key, issue.parent.number) : null,
     labels: issue.labels.map((l) => l.label.name),
+    components: issue.components.map((c) => c.component.name),
     sprint: issue.sprint?.name ?? null,
     resolution: issue.resolution?.name ?? null,
     timeEstimate: issue.timeEstimate === null ? null : formatDuration(issue.timeEstimate),
@@ -106,6 +108,7 @@ async function validateReferences(
     assigneeId?: string | null;
     parentId?: string | null;
     labelIds?: string[];
+    componentIds?: string[];
     sprintId?: string | null;
     releaseId?: string | null;
     customTypeId?: string | null;
@@ -186,6 +189,16 @@ async function validateReferences(
       throw new AppError("validation_failed", "Some labels aren't in this project");
     }
   }
+  if (refs.componentIds?.length) {
+    const count = await tx.projectComponent.count({
+      where: { id: { in: refs.componentIds }, projectId: ctx.projectId },
+    });
+    if (count !== new Set(refs.componentIds).size) {
+      throw new AppError("validation_failed", "Some components aren't in this project", {
+        field: "components",
+      });
+    }
+  }
 }
 
 /** Rank for a new issue: after everything else in the project. */
@@ -209,6 +222,7 @@ export interface CreateIssueInput {
   dueDate?: string | null;
   estimate?: number | null;
   labelIds?: string[];
+  componentIds?: string[];
   sprintId?: string | null;
   /** Custom field values by field id. Required fields must be present. */
   fieldValues?: Record<string, FieldValueInput>;
@@ -293,6 +307,11 @@ export async function createIssue(input: CreateIssueInput) {
         labels: input.labelIds?.length
           ? { create: [...new Set(input.labelIds)].map((labelId) => ({ labelId })) }
           : undefined,
+        components: input.componentIds?.length
+          ? {
+              create: [...new Set(input.componentIds)].map((componentId) => ({ componentId })),
+            }
+          : undefined,
         activities: { create: { actorId: input.userId, action: "created" } },
       },
       select: { id: true, number: true },
@@ -336,6 +355,8 @@ export interface IssuePatch {
   dueDate?: string | null;
   estimate?: number | null;
   labelIds?: string[];
+  /** Replaces the issue's components. */
+  componentIds?: string[];
   sprintId?: string | null;
   /** Only for issues in (or moving to) a Done status; defaults to the workspace default. */
   resolutionId?: string;
@@ -376,6 +397,7 @@ export async function updateIssue(input: {
         assigneeId: patch.assigneeId,
         parentId,
         labelIds: patch.labelIds,
+        componentIds: patch.componentIds,
         sprintId: patch.sprintId,
         releaseId: patch.releaseId,
         customTypeId:
@@ -459,6 +481,12 @@ export async function updateIssue(input: {
           ? {
               deleteMany: {},
               create: [...new Set(patch.labelIds)].map((labelId) => ({ labelId })),
+            }
+          : undefined,
+        components: patch.componentIds
+          ? {
+              deleteMany: {},
+              create: [...new Set(patch.componentIds)].map((componentId) => ({ componentId })),
             }
           : undefined,
       },

@@ -13,6 +13,7 @@ const base: IssueSnapshot = {
   estimate: null,
   parent: null,
   labels: ["auth", "web"],
+  components: [],
   sprint: null,
   resolution: null,
   timeEstimate: null,
@@ -44,6 +45,12 @@ describe("diffIssue", () => {
   it("doesn't copy description text into history", () => {
     expect(diffIssue(base, { ...base, description: "New text" })).toEqual([
       { field: "description", fromValue: null, toValue: null },
+    ]);
+  });
+
+  it("records component changes like labels, as sorted names", () => {
+    expect(diffIssue(base, { ...base, components: ["ui", "docs"] })).toEqual([
+      { field: "components", fromValue: null, toValue: "docs, ui" },
     ]);
   });
 });

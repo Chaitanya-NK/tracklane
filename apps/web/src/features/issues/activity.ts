@@ -14,6 +14,7 @@ export interface IssueSnapshot {
   estimate: number | null;
   parent: string | null;
   labels: string[];
+  components: string[];
   sprint: string | null;
   resolution: string | null;
   timeEstimate: string | null;
