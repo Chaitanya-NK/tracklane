@@ -77,7 +77,7 @@ updates, backups and other layouts.
 
 ## What's running
 
-![One small EC2 server runs Caddy, the web app, realtime, the worker and PostgreSQL in Docker Compose. Jenkins on your laptop deploys to it, and it uses S3, SES, Secrets Manager and an IAM role at AWS.](docs/architecture.svg)
+![One small EC2 server runs Caddy, the web app, realtime, the worker and PostgreSQL in Docker Compose. Jenkins on your laptop deploys to it, people sign in with email or GitHub, and it uses S3, SES, Secrets Manager and an IAM role at AWS.](docs/architecture.svg)
 
 | Process               | Port | What it does                                                 |
 | --------------------- | ---- | ------------------------------------------------------------ |

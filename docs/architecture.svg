@@ -48,8 +48,11 @@
 <rect x="952.6" y="598.5" width="40.8" height="21" rx="6" fill="#eef6fb"/>
 <text x="973" y="614" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">jobs</text>
 <path d="M1139,625 L1462,625" fill="none" stroke="#33475b" stroke-width="1.7" marker-end="url(#a)"/>
-<rect x="1266.2" y="598.5" width="67.6" height="21" rx="6" fill="#eef6fb"/>
-<text x="1300" y="614" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">webhooks</text>
+<rect x="1186.2" y="598.5" width="67.6" height="21" rx="6" fill="#eef6fb"/>
+<text x="1220" y="614" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">webhooks</text>
+<path d="M1342,468 L1462,468" fill="none" stroke="#33475b" stroke-width="1.7" marker-end="url(#a)" marker-start="url(#b)"/>
+<rect x="1370.5" y="441.5" width="60.9" height="21" rx="6" fill="#ffffff"/>
+<text x="1401" y="457" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">sign-in</text>
 <path d="M455,900 L455,822" fill="none" stroke="#33475b" stroke-width="1.7" marker-end="url(#a)"/>
 <rect x="397.8" y="851.5" width="114.5" height="21" rx="6" fill="#fffaf0"/>
 <text x="455" y="867" font-size="12.5" font-weight="600" fill="#1d2f42" text-anchor="middle">access, no keys</text>
@@ -90,8 +93,8 @@
 <rect x="42.0" y="577" width="126" height="96" rx="16" fill="#33475b" filter="url(#s)"/>
 <g transform="translate(88,589) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></g>
 <text x="105" y="656" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Browser</text>
-<text x="105" y="694" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">you and people you invite,</text>
-<text x="105" y="711" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">or the installed app</text>
+<text x="105" y="694" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">people you invite, signed in</text>
+<text x="105" y="711" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">with email or GitHub</text>
 <rect x="42.0" y="852" width="126" height="96" rx="16" fill="#33475b" filter="url(#s)"/>
 <g transform="translate(88,864) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M4 6a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h13a2 2 0 0 0 1.152-.365l3.424-2.317a1 1 0 0 0 0-1.635l-3.424-2.318A2 2 0 0 0 17 6z"/></g>
 <text x="105" y="931" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">DNS</text>
@@ -146,6 +149,11 @@
 <text x="1076" y="979" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Budget</text>
 <text x="1076" y="1017" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">one for the account,</text>
 <text x="1076" y="1034" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">in Migration Rehearsal</text>
+<rect x="1464.0" y="420" width="128" height="96" rx="16" fill="#24292f" filter="url(#s)"/>
+<g transform="translate(1511,432) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></g>
+<text x="1528" y="499" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">GitHub</text>
+<text x="1528" y="537" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">sign in with</text>
+<text x="1528" y="554" font-size="13" font-weight="400" fill="#4a5d70" text-anchor="middle">GitHub (OAuth)</text>
 <rect x="1464.0" y="577" width="128" height="96" rx="16" fill="#24292f" filter="url(#s)"/>
 <g transform="translate(1511,589) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></g>
 <text x="1528" y="656" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Webhooks</text>
